@@ -2,39 +2,35 @@
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/durov001/best-flight-game-20261220-1200/rank.svg)](https://make.fun/c/best-flight-game-20261220-1200)
 [![reward](https://make.fun/badge/best-flight-game-20261220-1200/durov001/best-flight-game-20261220-1200/reward.svg)](https://make.fun/c/best-flight-game-20261220-1200)
 
-# GLASSLAKE: the lake is the runway, and it is cracking. 1,296 landings, 48 lakes, 6 thaws
+# MAGNETLIFT: the bridge is out — lift the whole 18-tonne railcar from A to B on a magnet. No cable.
 
-**THE LAKE IS THE RUNWAY. AND IT IS CRACKING.** A ski-mail plane
-lands on frozen lakes to reach villages no road serves in thaw
-season. Every touchdown spreads a crack front across the ice toward
-the houses. Touch down fast at 118 km/h and you stop before the ice
-thins, but the load drives cracks 75 m farther — 44 m past the
-houses. Float long at 74 km/h and the cracks stop 31 m short, but
-the melt pool opens under you and the ice thins while you roll.
-Two ways to lose the village, one glass landing between them.
+**THE BRIDGE IS OUT. LIFT THE WHOLE RAILCAR. NO CABLE.** ML-9, a
+marked heavy-lift plane flown by Mara Voss, carries a red horseshoe
+magnet on its belly. The magnet clamps straight onto the roof of an
+18-tonne steel railcar at A Yard and lifts the entire car across the
+canyon to the far rails at B, because the bridge between them is
+gone. There is no cable, no sling and no second chance at the clamp:
+the car hangs from the magnet itself, swinging under the plane.
 
-- **The twist is a dilemma drawn on the world.** The crack front is
-  a jagged black line racing across the lake toward eleven lit
-  houses; the melt pool is open water sagging through the ice. Both
-  consequences are visible before you choose, not after.
-- **Skid sideways to spread the load.** Throw GL-27 into a sideways
-  skid and the weight spreads over both skis: GLASS LANDING x8,
-  decomposed by touchdown speed, skid length, crack margin and ice
-  thickness. The right ski bends doing it.
-- **The ice board is the campaign.** 48 lakes, 3 lines, 6 jobs,
-  6 thaws. Pick Thinlock at 9 cm before the thaw discs reach it,
-  fit spreader skis for cracks -40% at +18 kg, or fly her bent.
-- **The landing report keeps the score.** Grade A-, a two-lane
-  flight recorder — crack front stopping at 118 m under the houses
-  line at 149 m, speed falling through the glass line — and the
-  repair decision priced exact: mend the ski for 450 and lose a
-  thaw day, or fly at dawn bent and crack 44 m farther.
-- **1,296 landings x 48 lakes x 6 thaws**, one yellow skiplane
-  GL-27, one ice keeper, Old Piet, with his flag on the ice.
-- Real-time stylized low-poly 3D in Three.js: faceted ridges,
-  golden-hour light on blue ice, a red-roof village, and a cream
-  instrument panel of bezelled gauges, tapes and readouts.
+- **The twist is a physical object with a visible consequence.**
+  The railcar is the cargo, the pendulum and the problem at once.
+  Fly fast and the 18 tonnes swing wider under the magnet; fly slow
+  and the magnet heats toward its limit while the car hangs in the
+  canyon wind. Both costs are drawn on the scene before you choose.
+- **HEAVY LIFT x8.** Set the car down on the far rails inside the
+  swing and heat limits and the delivery pays out as a named,
+  decomposed HEAVY LIFT x8 — graded on swing angle, magnet heat,
+  touchdown spot and time, not a bare banner.
+- **A Yard to B, one broken crossing.** The route board is the
+  campaign: pick the next car, read the canyon wind, and decide how
+  much swing you can afford before the far rails.
+- **The delivery report keeps the score.** Grade, recorder traces
+  for swing and magnet heat, and the repair-or-fly decision priced
+  exact after every set-down.
+- Real-time stylized low-poly 3D in Three.js: faceted canyon walls,
+  a dense village and yard, warm/cool golden-hour light with fog,
+  and a thematic instrument panel of bezelled gauges and readouts.
 
 Open `game/index.html` in a desktop browser. No network, no build
 step — Three.js is vendored locally. Competition:
-best-flight-game-20261220-1200 on make.fun.
+https://make.fun/bounty/best-flight-game-20261220-1200 on make.fun.
