@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GLASSLAKE — land on the ice, outrun the cracks</title>
+<title>MAGNETLIFT — bridge out: lift the whole railcar from A to B. No cable.</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0b1626;font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;overflow:hidden}
@@ -626,6 +626,283 @@ body{font-variant-numeric:tabular-nums}
 .homerec .lt{font-size:25px;font-weight:900;line-height:1.05;white-space:nowrap}
 .homerec .lesson p{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:600;font-size:16.5px;line-height:1.3}
 .homerec .lesson p b{color:#c22434}
+
+.binnacle .math{font-size:15.5px;line-height:1.26}
+.opt b{font-size:20px}
+.homegrade .gletter{font-size:92px}
+.homegrade h1{font-size:34px}
+.homegrade .row{font-size:16.5px}
+.homegrade h3{margin:9px 0 3px}
+.homegrade .fit{padding:5px 14px 6px;margin-top:6px}
+.homegrade .ft{font-size:20px}
+.homerec .lt{font-size:22px}
+.homerec .lesson p{font-size:15px;line-height:1.24}
+.homerec .lesson{margin-top:5px;padding-top:6px}
+/* ===== MAGNETLIFT v1: HUD diet — subject 1/3-1/2 frame, panels to edges ===== */
+.check{width:264px;padding:9px 14px 10px}
+.call{width:302px;padding:9px 13px 11px}
+.thesis{width:540px;top:8px}.thesis h1{font-size:37px}.thesis p{font-size:17px;margin-top:2px}
+.tape{margin-top:5px;font-size:16px;padding:1px 0 2px}
+.progress{top:136px;width:440px;padding:5px 12px 6px}
+.progress .plab{font-size:16px}.progress .track{height:16px;margin-top:4px}.progress .ends{font-size:12px;margin-top:2px}
+.progress .pin:after{display:none}
+.tapeV{top:344px;width:98px;height:248px}
+.tapeV .railwrap{height:118px}.tapeV .rail{height:118px}.tapeV .scale{height:118px}
+.tapeV .tval{font-size:38px}
+.binnacle{width:872px;height:108px;bottom:32px;padding:8px 18px}
+.speech{left:16px;right:auto;top:212px;bottom:auto;width:264px}
+.payoff,.cause{bottom:146px}
+.marker{font-size:17px}
+
+/* ===== MAGNETLIFT v3: FONT + PANEL KELAS JUARA (koreksi syahrul 21 Des) =====
+   Audit: v2 = satu keluarga Noto Sans Condensed 850-900 di semua elemen
+   (semua teriak, hierarki rata, generik AI) + panel krem CSS membulat
+   seragam, sekrup titik, binnacle pil navy. Juara: display berkarakter
+   lebar-tebal untuk tesis/angka jangkar, body humanist ringan sentence
+   case, label placard mono letterspaced, suara serif italic; panel =
+   pelat enamel/logam mesin: sudut kecil, bevel nyata, tekstur, bayangan
+   jatuh arah, gauge kaca hitam ring kuningan, tape penggaris baja,
+   readout inset amber. Twist/scene/angka tidak berubah. */
+body{font-family:"Noto Sans","Liberation Sans",sans-serif;font-weight:500;
+ font-variant-numeric:tabular-nums lining-nums}
+.thesis h1,.check .name,.opt b,.payoff,.station .topbar .ttl,.results h1,
+.big .val,.tapeV .tval,.board .dot{font-family:"Noto Sans Display","Noto Sans",sans-serif}
+.thesis h1{font-weight:900;font-size:41px;letter-spacing:-.015em;line-height:.98;
+ text-shadow:0 2px 0 rgba(60,25,0,.55),0 5px 14px rgba(0,0,0,.45)}
+.thesis p{font-size:19px}
+.check .name{font-weight:900;font-size:28px;letter-spacing:-.01em}
+.check .sub,.call h3,.progress .plab,.progress .ends,.tapeV .tlab,.tapeV .tunit,
+.binnacle .airmini h3,.dial span,.board .bhead,.station .topbar .sub,.station .tab,
+.strip,.tape,.marker,.cause,.results .stats div,.speech span:first-child{
+ font-family:"Noto Sans Mono","Liberation Mono",monospace;font-weight:700}
+.check .sub{font-size:11.5px;letter-spacing:.06em}
+.call h3{font-size:12.5px;letter-spacing:.14em}
+.check li{font-weight:500;font-size:17.5px;line-height:1.36}
+.check li b,.check li .n{font-weight:800}
+.opt b{font-weight:800;font-size:20.5px;letter-spacing:-.005em}
+.call .opt p{font-weight:500;font-size:15.5px;line-height:1.22}
+.opt p .n{font-family:"Noto Sans Display",sans-serif;font-weight:900;font-size:18px}
+.opt .k{font-family:"Noto Sans Display",sans-serif;font-weight:900}
+.progress .plab{font-size:13px;letter-spacing:.05em}
+.progress .plab b{font-family:"Noto Sans Display",sans-serif;font-weight:900;font-size:17px}
+.progress .ends{font-size:11px;letter-spacing:.08em}
+.tape{font-size:15px;letter-spacing:.22em}
+.tape b{font-family:"Noto Sans Mono",monospace}
+.tapeV .tlab{font-size:11px;letter-spacing:.14em}
+.tapeV .tval{font-weight:900;font-size:44px;letter-spacing:-.02em;color:#ffd23e;
+ background:linear-gradient(180deg,#05090f,#101c2a 55%,#05090f);
+ border:2px solid #6e5626;border-radius:5px;
+ box-shadow:inset 0 3px 9px #000,inset 0 -1px 0 rgba(255,210,62,.45),0 1px 0 rgba(255,255,255,.75);
+ text-shadow:0 0 7px rgba(255,180,40,.55)}
+.tapeV .tunit{font-size:10.5px;letter-spacing:.12em}
+.tapeV .tick{font-family:"Noto Sans Mono",monospace;font-weight:700;font-size:12px}
+.tapeV .tstat{font-family:"Noto Sans Mono",monospace;font-weight:700;font-size:12.5px;letter-spacing:.06em}
+.marker,.cause{font-size:15.5px;letter-spacing:.01em}
+.payoff{font-weight:900;font-size:24px;letter-spacing:-.005em}
+.speech span:first-child{font-size:11px!important;letter-spacing:.12em!important}
+.binnacle .airmini h3{font-size:11.5px;letter-spacing:.1em}
+.binnacle .math{font-weight:500;font-size:15.5px;line-height:1.32}
+.math b{font-family:"Noto Sans Display",sans-serif;font-weight:900;font-size:17px}
+.dial span{font-size:10.5px;letter-spacing:.12em}
+.dial .face b{font-family:"Noto Sans Mono",monospace;font-weight:700;color:#ffd23e;
+ text-shadow:0 0 6px rgba(255,180,40,.6)}
+.board .bhead{font-size:11.5px;letter-spacing:.1em}
+.strip{font-size:12.5px;letter-spacing:.07em}
+.strip b{font-family:"Noto Sans Display",sans-serif;font-weight:900}
+.results .stats div{font-size:11px;letter-spacing:.1em}
+.results .stats b{font-family:"Noto Sans Display",sans-serif;font-weight:900}
+
+/* --- panel: pelat enamel mesin, bukan kartu CSS --- */
+.cream,.tapeV{
+ background:
+  radial-gradient(circle at 10px 10px,#fdfdfd 0 1.2px,#8fa3b5 2px 3.6px,#22384f 4.2px 5px,transparent 5.6px),
+  radial-gradient(circle at calc(100% - 10px) 10px,#fdfdfd 0 1.2px,#8fa3b5 2px 3.6px,#22384f 4.2px 5px,transparent 5.6px),
+  radial-gradient(circle at 10px calc(100% - 10px),#fdfdfd 0 1.2px,#8fa3b5 2px 3.6px,#22384f 4.2px 5px,transparent 5.6px),
+  radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#fdfdfd 0 1.2px,#8fa3b5 2px 3.6px,#22384f 4.2px 5px,transparent 5.6px),
+  repeating-linear-gradient(90deg,rgba(122,90,40,.045) 0 1px,transparent 1px 3px),
+  linear-gradient(168deg,#fffdf4 0%,#f7ead0 46%,#eedcae 78%,#e6cf9c 100%);
+ border:2px solid #22384f;border-radius:7px;
+ box-shadow:0 14px 26px rgba(20,10,0,.5),0 3px 0 rgba(34,56,79,.85),
+  inset 0 2px 0 #ffffff,inset 0 -4px 7px rgba(122,90,40,.32),
+  inset 0 0 0 1px rgba(255,253,244,.9),inset 0 0 0 3px rgba(160,118,52,.5)}
+.check .sub,.call h3{border-bottom:1.5px solid rgba(122,90,40,.75)}
+.opt{border-radius:6px;border-width:2px;
+ background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,248,232,.42) 55%,rgba(233,213,168,.5));
+ box-shadow:inset 0 2px 0 #fff,inset 0 -3px 5px rgba(122,90,40,.26),
+  inset 0 0 0 1px rgba(160,118,52,.4),0 3px 6px rgba(60,40,0,.22)}
+.opt .k{border-radius:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),
+ inset 0 -3px 4px rgba(0,0,0,.32),0 2px 3px rgba(0,0,0,.35)}
+.progress .track{border:2px solid #22384f;border-radius:5px;height:17px;
+ box-shadow:inset 0 4px 8px rgba(0,0,0,.55),inset 0 -2px 2px rgba(255,255,255,.45),0 1px 0 #fff}
+.progress .pin{border-radius:2px;background:linear-gradient(90deg,#5a6b7a,#e8eef4 45%,#7d8fa1)}
+.tape{border:2px solid #6e5626;border-radius:5px;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 1.5px,transparent 1.5px 16px),
+  linear-gradient(180deg,#16283e,#050c16);
+ background-size:100% 6px,100% 100%;background-repeat:no-repeat;background-position:top left,center;
+ box-shadow:inset 0 3px 9px #000,inset 0 0 0 1px rgba(216,201,163,.4),0 8px 18px rgba(0,0,0,.5)}
+.marker,.cause{border:2px solid #6e5626;border-radius:5px;
+ background:linear-gradient(180deg,#1a3049,#081627);
+ box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4),
+  inset 0 0 0 1px rgba(216,201,163,.35)}
+.payoff{border:2px solid #22384f;border-radius:6px;
+ background:linear-gradient(180deg,#ffedb0,#f7c948 52%,#e09a26);
+ box-shadow:0 12px 24px rgba(40,20,0,.55),0 3px 0 rgba(34,56,79,.9),
+  inset 0 2px 0 #fffbe8,inset 0 -4px 7px rgba(122,90,40,.5),
+  inset 0 0 0 1px rgba(255,251,232,.85),inset 0 0 0 3px rgba(160,118,52,.55)}
+.tapeV .rail{border:2px solid #22384f;border-radius:4px;
+ box-shadow:inset 5px 0 7px rgba(255,255,255,.5),inset -6px 0 8px rgba(0,0,0,.34),
+  inset 0 3px 6px rgba(0,0,0,.4),0 1px 0 #fff}
+.tapeV .tlab,.tapeV .tstat{border-radius:3px;border:1.5px solid #6e5626;
+ background:linear-gradient(180deg,#f2d488,#d9ae54);
+ box-shadow:inset 0 1px 0 #fff8e0,inset 0 -2px 3px rgba(122,90,40,.45),0 2px 3px rgba(0,0,0,.3)}
+/* binnacle: panel instrumen crinkle hitam + gauge kaca ring kuningan */
+.binnacle{background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
+  linear-gradient(180deg,#2b3a4a,#131e2a 42%,#070d15);
+ border:2px solid #6e5626;border-radius:14px;
+ box-shadow:0 18px 34px rgba(0,0,0,.62),0 3px 0 rgba(0,0,0,.8),
+  inset 0 2px 0 rgba(255,255,255,.32),inset 0 -10px 18px rgba(0,0,0,.6),
+  inset 0 0 0 1px rgba(216,201,163,.35)}
+.binnacle .dials{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(255,255,255,.05));
+ border:1.5px solid rgba(160,118,52,.65);border-radius:10px;
+ box-shadow:inset 0 5px 14px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.18)}
+.dial .face{background:radial-gradient(circle at 50% 36%,#2a3d52,#0a141f 62%,#04080e 100%);
+ border:4px solid #a07634;border-radius:50%;
+ box-shadow:0 3px 7px rgba(0,0,0,.65),inset 0 0 0 2px #05090f,
+  inset 0 7px 12px rgba(255,255,255,.14),inset 0 -8px 13px rgba(0,0,0,.75)}
+.dial span{background:linear-gradient(180deg,#f2d488,#d9ae54);border:1.5px solid #6e5626;
+ border-radius:3px;box-shadow:inset 0 1px 0 #fff8e0,0 2px 3px rgba(0,0,0,.5)}
+.binnacle .airmini{border:1.5px solid rgba(160,118,52,.65);border-radius:8px;
+ background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(255,255,255,.04));
+ box-shadow:inset 0 5px 14px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.16)}
+.strip{background:linear-gradient(180deg,#16283e,#050c16);border-top:2px solid #a07634;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+/* frame 3 board + frame 4 grade: bahasa pelat yang sama */
+.station{background:repeating-linear-gradient(90deg,rgba(122,90,40,.05) 0 1px,transparent 1px 3px),
+  linear-gradient(#f4e4c0,#e8d3a2)}
+.station .topbar{background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
+  linear-gradient(180deg,#2b3a4a,#0a141f);border-bottom:2px solid #a07634}
+.station .topbar .ttl{font-family:"Noto Sans Display",sans-serif;font-weight:900;letter-spacing:-.01em}
+.station .tab{border:1.5px solid #a07634;border-radius:4px;font-size:12.5px;letter-spacing:.06em;
+ background:linear-gradient(180deg,#22384f,#0a1624);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4)}
+.results{border:2px solid #6e5626;border-radius:10px;
+ background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
+  linear-gradient(180deg,#2b3a4a,#0a141f);
+ box-shadow:0 18px 36px rgba(0,0,0,.62),inset 0 2px 0 rgba(255,255,255,.3),
+  inset 0 0 0 1px rgba(216,201,163,.35)}
+.station .detail h2,.station .fly .f1,.station .cell .cn,.station .count b,
+.station .shop h3,.station .shop h4,.station .fit .ft,.station .fit .price,
+.station .totals b,.hometop .ttl,.hometop .totals b,.homegrade .gletter,
+.homegrade h1,.homegrade .total b,.homegrade .ft,.homegrade .price{
+ font-family:"Noto Sans Display","Noto Sans",sans-serif;font-weight:900;letter-spacing:-.01em}
+.station .detail .dnum,.station .detail .dgrid b,.station .grid .ghead .job,
+.station .grow .rlab,.station .count span,.station .shop h3 span,.station .fit .fk,
+.station .planes div,.station .mend,.hometop .sub,.homegrade h3,.homegrade .fk,
+.homegrade .total span,.homewin .wlab,.homewin .wmark,.homewin .wjack{
+ font-family:"Noto Sans Mono","Liberation Mono",monospace;font-weight:700}
+.station .detail .dnum{font-size:12.5px;letter-spacing:.1em}
+.station .detail p,.station .detail .dgrid,.station .mapnote,.station .fit .fb,
+.homegrade .row,.homegrade .fb{font-weight:500}
+.station .cell{border:2px solid #22384f;border-radius:5px;
+ background:linear-gradient(180deg,#f2fff6,#cdeeda 60%,#a9dcc0);
+ box-shadow:inset 0 2px 0 #fff,inset 0 -4px 6px rgba(13,122,104,.35),0 2px 4px rgba(60,40,0,.25)}
+.station .cell.lock{background:linear-gradient(180deg,#f7ead0,#e3cb96)}
+.station .cell.sel{background:linear-gradient(180deg,#ff8a7e,#c81e33);outline:2.5px solid #e8a83e}
+.station .count{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),
+ linear-gradient(180deg,#2b3a4a,#070d15);border:2px solid #6e5626;border-radius:7px;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -6px 10px rgba(0,0,0,.6),0 5px 10px rgba(60,40,0,.35)}
+.station .count b{color:#ffd23e;text-shadow:0 0 8px rgba(255,180,40,.45)}
+.station .count span{font-size:11px;letter-spacing:.12em}
+.station .fit,.homegrade .fit{border:2px solid #22384f;border-radius:6px;
+ background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,248,232,.45) 55%,rgba(233,213,168,.55));
+ box-shadow:inset 0 2px 0 #fff,inset 0 -3px 5px rgba(122,90,40,.26),0 3px 6px rgba(60,40,0,.22)}
+.station .fly{border:2px solid #0a4a2e;border-radius:8px;
+ background:linear-gradient(180deg,#3ecf8f,#1d9e6c 55%,#0f6b47);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -7px 12px rgba(0,0,0,.32),
+  inset 0 0 0 1px rgba(255,255,255,.35),0 10px 20px rgba(20,60,40,.45)}
+.station .map svg{border:2px solid #22384f;border-radius:6px;
+ box-shadow:inset 0 0 0 1px rgba(160,118,52,.7),0 4px 10px rgba(60,40,0,.3)}
+.station .bar{border:1.5px solid #22384f;border-radius:3px;background:#d9c48f;
+ box-shadow:inset 0 3px 5px rgba(0,0,0,.4),0 1px 0 #fff}
+.station .mend{border:1.5px solid #22384f;border-radius:4px;font-size:11.5px;
+ background:linear-gradient(180deg,#fffdf4,#eedcae);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(122,90,40,.35),0 2px 3px rgba(0,0,0,.3)}
+.station .planes div{border:2px solid #6e5626;border-radius:5px;font-size:12px;
+ background:linear-gradient(180deg,#22384f,#070d15);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.35)}
+.hometop{background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
+ linear-gradient(180deg,#2b3a4a,#070d15);border-bottom:2px solid #a07634}
+.hometop .sub{font-size:12px;letter-spacing:.1em}
+.homewin{border:2px solid #22384f;border-radius:8px;
+ box-shadow:0 14px 28px rgba(20,10,0,.45),inset 0 0 0 1px rgba(160,118,52,.65)}
+.homewin .wlab,.homewin .wmark,.homewin .wjack{border-width:1.5px;border-radius:4px;font-size:13px;
+ background:linear-gradient(180deg,rgba(26,48,73,.96),rgba(5,12,22,.96));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.5)}
+.homegrade .gletter{text-shadow:3px 3px 0 #d9ae54,0 6px 14px rgba(60,40,0,.3)}
+
+/* v3 fit fixes dari inspeksi render 1 */
+.thesis h1{font-size:39px}
+.progress{top:178px}
+.progress .ends{padding:0 10px}
+.check .name{font-size:25.5px}
+.check li{font-size:16px;line-height:1.3}
+.opt b{font-size:18.5px}
+.call .opt p{font-size:15px}
+.station .shop .res{grid-template-columns:66px 1fr auto;font-size:12px;letter-spacing:.04em}
+.station .grid .ghead .job{font-size:9.5px;letter-spacing:0}
+.station .detail h2{font-size:29px}
+.homegrade h1{font-size:36px}
+
+
+/* ===== MAGNETLIFT v4: judul tesis 1 baris (koreksi syahrul 21 Des) =====
+   Cover juara tesisnya 1 baris; 2 baris makan scene. Tesis dipendekkan,
+   nowrap, progress naik, subjek/scene lebih lega. Font/panel v3 tetap. */
+.thesis{width:680px;top:10px}
+.thesis h1{font-size:34px;white-space:nowrap;line-height:1}
+.thesis p{font-size:17px;margin-top:3px}
+.progress{top:130px}
+.homegrade h1{font-size:38px;white-space:nowrap}
+/* ===== MAGNETLIFT v5: A -> broken bridge -> B geography ===== */
+.marker.route{font-family:"Noto Sans Mono","Liberation Mono",monospace;font-style:normal;
+ font-weight:800;letter-spacing:.04em;padding:5px 11px}
+.marker.route b{color:#ffd23e}.marker.route.mint b{color:#5ee0b8}
+.station .map svg{height:238px!important}
+.station .mapnote{margin-top:-6px}
+
+/* ===== MAGNETLIFT v6: five physical pressures ===== */
+.rainwall{position:absolute;pointer-events:none;clip-path:polygon(18% 0,100% 6%,88% 100%,0 92%);
+ background:
+  repeating-linear-gradient(102deg,rgba(190,225,255,.34) 0 2px,transparent 2px 13px),
+  repeating-linear-gradient(102deg,rgba(255,255,255,.16) 0 1px,transparent 1px 7px),
+  linear-gradient(180deg,rgba(38,42,78,.88),rgba(52,64,104,.78) 55%,rgba(30,44,76,.86));
+ box-shadow:inset -28px 0 44px rgba(8,14,34,.75),inset 0 -30px 40px rgba(8,14,34,.6);opacity:.92}
+.rainwall:after{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 62% 30% at 42% 8%,rgba(20,24,54,.95),transparent 70%),
+            radial-gradient(ellipse 55% 26% at 74% 16%,rgba(28,32,66,.9),transparent 70%)}
+.coilglow{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;opacity:.45;
+ background:radial-gradient(circle,rgba(255,214,120,.95) 0,rgba(255,128,32,.75) 34%,rgba(255,64,16,.34) 58%,transparent 72%)}
+.smoke{position:absolute;pointer-events:none;border-radius:50%;filter:blur(7px);
+ background:radial-gradient(ellipse,rgba(240,238,232,.55),rgba(200,198,192,.22) 58%,transparent 72%)}
+.stormatmo{position:absolute;pointer-events:none;
+ background:
+  radial-gradient(ellipse 70% 34% at 30% 4%,rgba(196,220,255,.55),transparent 55%),
+  radial-gradient(ellipse 90% 46% at 22% 0%,rgba(24,30,58,.82),transparent 72%),
+  radial-gradient(ellipse 75% 60% at 8% 38%,rgba(34,44,78,.62),transparent 75%),
+  repeating-linear-gradient(100deg,rgba(205,228,255,.20) 0 1px,transparent 1px 9px),
+  repeating-linear-gradient(100deg,rgba(255,255,255,.10) 0 1px,transparent 1px 15px),
+  linear-gradient(180deg,rgba(28,36,70,.55),rgba(40,52,92,.28) 55%,transparent 92%);
+ -webkit-mask-image:linear-gradient(90deg,#000 52%,transparent 98%),linear-gradient(180deg,#000 78%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 52%,transparent 98%),linear-gradient(180deg,#000 78%,transparent 100%);mask-composite:intersect;
+ filter:blur(.4px)}
+.pend{position:absolute;pointer-events:none;overflow:visible}
+.presschip{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+ font-family:"Noto Sans Mono","Liberation Mono",monospace;font-weight:800;font-size:15.5px;letter-spacing:.03em;
+ color:#fff;background:rgba(24,10,10,.88);border:2px solid #ff8a3e;border-radius:7px;padding:3px 9px;
+ box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.presschip.blue{background:rgba(10,22,48,.9);border-color:#7ec3ee}
+.presschip.mint{background:rgba(8,34,28,.9);border-color:#5ee0b8}
+.presschip b{color:#ffd23e}
+.crewfig{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55))}
 </style></head><body>
 <div id="stage"></div>
 <script src="vendor/three.min.js"></script>
@@ -652,11 +929,11 @@ function sky(scene,top,mid,bot){
  const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
   uniforms:{a:{value:new THREE.Color(top)},b:{value:new THREE.Color(mid)},c:{value:new THREE.Color(bot)}},
   vertexShader:"varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-  fragmentShader:"uniform vec3 a,b,c;varying vec3 v;void main(){float h=normalize(v).y;vec3 col=h>0.18?mix(b,a,smoothstep(.18,.75,h)):mix(c,b,smoothstep(-.12,.18,h));gl_FragColor=vec4(col,1.);}"});
+  fragmentShader:"uniform vec3 a,b,c;varying vec3 v;void main(){float h=normalize(v).y;vec3 col=h>0.02?mix(b,a,smoothstep(.02,.42,h)):mix(c,b,smoothstep(-.12,.02,h));gl_FragColor=vec4(col,1.);}"});
  scene.add(new THREE.Mesh(g,m));
 }
 function lights(scene,sunPos,sunCol=0xffd9a0){
- scene.add(new THREE.HemisphereLight(0xbfe4ff,0x5a7a8c,.85));
+ scene.add(new THREE.HemisphereLight(0xffe0c0,0x7a4a34,1.05));
  const sun=new THREE.DirectionalLight(sunCol,2.5);sun.position.copy(sunPos);
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;
@@ -721,7 +998,7 @@ function forest(scene,count,area){
  const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.24,1.4,5),M(0x5a4030),count);
  const crown=new THREE.InstancedMesh(new THREE.ConeGeometry(1.5,4.6,7),M(0x1e5c46),count);
  const crown2=new THREE.InstancedMesh(new THREE.ConeGeometry(1.05,3.2,7),M(0x2a7a58),count);
- const cap=new THREE.InstancedMesh(new THREE.ConeGeometry(.62,1.5,7),M(0xf4fbff),count);
+ const cap=new THREE.InstancedMesh(new THREE.ConeGeometry(.62,1.5,7),M(0x9ab84a),count);
  const d=new THREE.Object3D();let placed=0,guard=0;
  while(placed<count&&guard++<count*30){
   const x=area.x0+rnd()*(area.x1-area.x0),z=area.z0+rnd()*(area.z1-area.z0);
@@ -740,7 +1017,7 @@ function house(x,z,ry,s=1){
  const g=new THREE.Group();
  const walls=new THREE.Mesh(new THREE.BoxGeometry(4.4,2.8,3.6),M(0xfff2dc));walls.position.y=1.4;walls.castShadow=true;g.add(walls);
  const roof=new THREE.Mesh(new THREE.ConeGeometry(3.25,2.0,4),M(0xb3202c));roof.position.y=3.85;roof.rotation.y=Math.PI/4;roof.scale.set(1.15,1,.95);roof.castShadow=true;g.add(roof);
- const snow=new THREE.Mesh(new THREE.ConeGeometry(3.35,.75,4),M(0xffffff));snow.position.y=4.35;snow.rotation.y=Math.PI/4;snow.scale.set(1.15,1,.95);g.add(snow);
+ const snow=new THREE.Mesh(new THREE.ConeGeometry(3.35,.75,4),M(0xe88a4a));snow.position.y=4.35;snow.rotation.y=Math.PI/4;snow.scale.set(1.15,1,.95);g.add(snow);
  const chim=new THREE.Mesh(new THREE.BoxGeometry(.55,1.3,.55),M(0x8a6a58));chim.position.set(1.3,4.4,0);g.add(chim);
  for(let i=-1;i<=1;i+=2){const win=new THREE.Mesh(new THREE.PlaneGeometry(.85,.95),E(0xffc84d,1.4));
   win.position.set(i*1.25,1.5,1.82);g.add(win);}
@@ -750,14 +1027,14 @@ function house(x,z,ry,s=1){
 function village(scene,cx,cz,n,spread=16){
  for(let i=0;i<n;i++){
   const x=cx+(rnd()-.5)*spread*2,z=cz+(rnd()-.5)*spread;
-  scene.add(house(x,z,(rnd()-.5)*.9,.85+rnd()*.5));
+  const h=house(x,z,(rnd()-.5)*.9,.85+rnd()*.5);h.position.y=-4.6;scene.add(h);
  }
  // church / bell tower landmark
  const t=new THREE.Group();
  const tw=new THREE.Mesh(new THREE.BoxGeometry(3,9,3),M(0xfff6e2));tw.position.y=4.5;tw.castShadow=true;t.add(tw);
  const sp=new THREE.Mesh(new THREE.ConeGeometry(2.6,4.6,4),M(0x24507a));sp.position.y=11.2;sp.rotation.y=Math.PI/4;t.add(sp);
  const win=new THREE.Mesh(new THREE.PlaneGeometry(1.1,2.2),E(0xffc84d,1.5));win.position.set(0,6.8,1.52);t.add(win);
- t.position.set(cx+6,0,cz-6);scene.add(t);
+ t.position.set(cx+6,-4.6,cz-6);scene.add(t);
 }
 function lake(scene,cx,cz,rx,rz){
  const ice=new THREE.Mesh(new THREE.CircleGeometry(1,56),
@@ -885,7 +1162,7 @@ function tube(a,b,r,mat){
  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
  m.castShadow=true;return m;
 }
-function plane(marking="GL-27"){
+function plane(marking="ML-9"){
  const g=new THREE.Group();
  const ivory=M(0xfff6e6,.55),red=M(0xd7263d,.55),navy=M(0x173a63,.55),dark=M(0x22303e,.6);
  // lathe fuselage, nose toward -Z
@@ -896,11 +1173,23 @@ function plane(marking="GL-27"){
  for(const bz of[-.6,1.15]){const band=new THREE.Mesh(new THREE.CylinderGeometry(1.04,1.04,.55,14,1,true),navy);
   band.rotation.x=Math.PI/2;band.position.z=bz;g.add(band);}
  // canopy + windows
- const can=new THREE.Mesh(new THREE.SphereGeometry(.82,12,9),new THREE.MeshStandardMaterial({color:0x1d4e6e,roughness:.15,metalness:.4,flatShading:true}));
- can.scale.set(.92,.72,1.7);can.position.set(0,.62,-1.7);g.add(can);
- for(let i=0;i<3;i++)for(let s=-1;s<=1;s+=2){
-  const win=new THREE.Mesh(new THREE.PlaneGeometry(.62,.55),E(0x9fd8f2,.7));
-  win.position.set(s*.99,.38,-.2+i*1.05);win.rotation.y=s*Math.PI/2;g.add(win);}
+ const can=new THREE.Mesh(new THREE.SphereGeometry(.9,14,10),new THREE.MeshStandardMaterial({color:0x14506e,roughness:.12,metalness:.45,flatShading:true}));
+ can.scale.set(.94,.8,1.55);can.position.set(0,.72,-2.5);can.castShadow=true;g.add(can);
+ // canopy frame hoops + pale windshield glint so the cockpit reads at cover size
+ for(const fz of[-3.35,-2.5,-1.7]){const hoop=new THREE.Mesh(new THREE.TorusGeometry(.86,.07,7,18),navy);
+  hoop.scale.set(.94,.8,1);hoop.position.set(0,.72,fz);g.add(hoop);}
+ const glint=new THREE.Mesh(new THREE.PlaneGeometry(.95,.5),E(0xcfeeff,1.1));
+ glint.position.set(-.62,1.05,-3.15);glint.rotation.set(-.5,-.9,.35);g.add(glint);
+ // red engine cowling band + exhaust stacks: nose anatomy, not a torpedo
+ const cowl=new THREE.Mesh(new THREE.CylinderGeometry(.72,.8,.95,14,1,true),red);
+ cowl.rotation.x=Math.PI/2;cowl.position.z=-3.55;g.add(cowl);
+ for(let s=-1;s<=1;s+=2){const exh=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,1.15,7),dark);
+  exh.rotation.x=Math.PI/2.25;exh.position.set(s*.66,-.42,-3.15);g.add(exh);}
+ for(let i=0;i<2;i++)for(let s=-1;s<=1;s+=2){
+  const wframe=new THREE.Mesh(new THREE.BoxGeometry(.04,.66,.78),navy);
+  wframe.position.set(s*.96,.5,-.45+i*.95);g.add(wframe);
+  const win=new THREE.Mesh(new THREE.PlaneGeometry(.68,.56),E(0x7fc4de,.55));
+  win.position.set(s*1.0,.5,-.45+i*.95);win.rotation.y=s*Math.PI/2;g.add(win);}
  // high wing: two tapered panels with dihedral, rib lines, hinged ailerons, red tips
  const wingY=1.34,dihedral=.075;
  const ivoryDS=new THREE.MeshStandardMaterial({color:0xfff6e6,roughness:.55,flatShading:true,side:THREE.DoubleSide});
@@ -937,31 +1226,37 @@ function plane(marking="GL-27"){
   g.add(panel);
   // V-struts: two tubes fuselage -> wing underside + jury strut
   const wy=wingY+Math.sin(dihedral)*3.3-.32;
-  g.add(tube(new THREE.Vector3(s*.78,-.72,-2.05),new THREE.Vector3(s*3.3,wy,-1.95),.075,dark));
-  g.add(tube(new THREE.Vector3(s*.78,-.72,-.25),new THREE.Vector3(s*3.3,wy,-.55),.075,dark));
+  g.add(tube(new THREE.Vector3(s*.78,-.72,-2.05),new THREE.Vector3(s*3.3,wy,-1.95),.055,navy));
+  g.add(tube(new THREE.Vector3(s*.78,-.72,-.25),new THREE.Vector3(s*3.3,wy,-.55),.055,navy));
   g.add(tube(new THREE.Vector3(s*2.05,.05,-1.55),new THREE.Vector3(s*2.05,.5,-1.05),.045,dark));
  }
- // registration GL-27: big navy letters on the left wing top + both fuselage sides
+ // registration ML-9: big navy letters on the left wing top + both fuselage sides
  const c=document.createElement("canvas");c.width=1024;c.height=256;const x=c.getContext("2d");
  x.font="900 196px Arial";x.textAlign="center";x.textBaseline="middle";
  x.lineWidth=14;x.strokeStyle="#fff6e6";x.strokeText(marking,512,134);
  x.fillStyle="#173a63";x.fillText(marking,512,134);
- const regTex=new THREE.CanvasTexture(c);regTex.anisotropy=4;
+ const regTex=new THREE.CanvasTexture(c);regTex.colorSpace=THREE.SRGBColorSpace;regTex.anisotropy=4;
  // wing-top registration on a navy band so it reads at cover distance
  const wc=document.createElement("canvas");wc.width=1024;wc.height=256;const wx=wc.getContext("2d");
  wx.fillStyle="#173a63";wx.beginPath();wx.roundRect(6,26,1012,204,42);wx.fill();
  wx.font="900 172px Arial";wx.textAlign="center";wx.textBaseline="middle";
  wx.fillStyle="#ffffff";wx.fillText(marking,512,134);
- const wingRegTex=new THREE.CanvasTexture(wc);wingRegTex.anisotropy=4;
+ const wingRegTex=new THREE.CanvasTexture(wc);wingRegTex.colorSpace=THREE.SRGBColorSpace;wingRegTex.anisotropy=4;
  const reg=new THREE.Mesh(new THREE.PlaneGeometry(5.0,1.25),
   new THREE.MeshBasicMaterial({map:wingRegTex,transparent:true}));
  reg.rotation.set(-Math.PI/2,0,dihedral);
  reg.position.set(-3.15,wingY+Math.sin(dihedral)*3.15+.06,-1.32);g.add(reg);
- for(let sd=-1;sd<=1;sd+=2){const reg2=new THREE.Mesh(new THREE.PlaneGeometry(3.1,.78),
-  new THREE.MeshBasicMaterial({map:regTex,transparent:true}));
-  reg2.position.set(sd*1.0,.08,2.3);reg2.rotation.y=sd*Math.PI/2;g.add(reg2);
-  const cheat=new THREE.Mesh(new THREE.BoxGeometry(.04,.3,5.6),red);
-  cheat.position.set(sd*.97,-.42,.4);g.add(cheat);}
+ const regR=new THREE.Mesh(new THREE.PlaneGeometry(5.0,1.25),
+  new THREE.MeshBasicMaterial({map:wingRegTex,transparent:true}));
+ regR.rotation.set(-Math.PI/2,0,-dihedral+Math.PI);
+ regR.position.set(3.15,wingY+Math.sin(dihedral)*3.15+.06,-1.32);g.add(regR);
+ for(let sd=-1;sd<=1;sd+=2){const reg2=new THREE.Mesh(new THREE.PlaneGeometry(3.95,1.0),
+  new THREE.MeshBasicMaterial({map:wingRegTex,transparent:true}));
+  reg2.name="baseReg";reg2.position.set(sd*1.03,-.02,1.82);reg2.rotation.y=sd*Math.PI/2;g.add(reg2);
+  const cheat=new THREE.Mesh(new THREE.BoxGeometry(.05,.46,5.4),red);
+  cheat.position.set(sd*.96,-.68,.15);g.add(cheat);
+  const cheat2=new THREE.Mesh(new THREE.BoxGeometry(.05,.16,5.4),navy);
+  cheat2.position.set(sd*.95,-.98,.15);g.add(cheat2);}
  // tail
  const fin=new THREE.Mesh(new THREE.BoxGeometry(.18,1.7,1.45),red);
  fin.position.set(0,.95,4.35);fin.rotation.x=-.18;fin.castShadow=true;g.add(fin);
@@ -969,6 +1264,15 @@ function plane(marking="GL-27"){
  stab.position.set(0,.55,4.55);stab.castShadow=true;g.add(stab);
  for(let s=-1;s<=1;s+=2){const st=new THREE.Mesh(new THREE.BoxGeometry(.9,.2,1.35),red);
   st.position.set(s*1.95,.57,4.55);g.add(st);}
+ // ML-9 white on the red fin, both sides
+ const tc2=document.createElement("canvas");tc2.width=512;tc2.height=256;const tx2=tc2.getContext("2d");
+ tx2.font="900 168px Arial";tx2.textAlign="center";tx2.textBaseline="middle";
+ tx2.lineWidth=12;tx2.strokeStyle="#7a0f22";tx2.strokeText(marking,256,134);
+ tx2.fillStyle="#ffffff";tx2.fillText(marking,256,134);
+ const tailTex2=new THREE.CanvasTexture(tc2);tailTex2.colorSpace=THREE.SRGBColorSpace;tailTex2.anisotropy=4;
+ for(let sd=-1;sd<=1;sd+=2){const treg=new THREE.Mesh(new THREE.PlaneGeometry(1.42,.71),
+   new THREE.MeshBasicMaterial({map:tailTex2,transparent:true}));
+  treg.name="baseTail";treg.position.set(sd*.11,1.02,4.35);treg.rotation.y=sd*Math.PI/2;g.add(treg);}
  // prop + spinner at nose (-Z)
  const prop=new THREE.Group();
  for(let i=0;i<3;i++){const bl=new THREE.Mesh(new THREE.BoxGeometry(.34,2.5,.09),dark);
@@ -976,58 +1280,25 @@ function plane(marking="GL-27"){
  const spin=new THREE.Mesh(new THREE.ConeGeometry(.42,.95,10),E(0xffd23e,.35));
  spin.rotation.x=-Math.PI/2;prop.add(spin);
  prop.position.set(0,0,-5.25);g.add(prop);g.userData.prop=prop;
- const disc=new THREE.Mesh(new THREE.CircleGeometry(2.45,28),
-  new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.2,side:THREE.DoubleSide}));
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(2.25,28),
+  new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,side:THREE.DoubleSide}));
  disc.position.z=-5.3;g.add(disc);
- // skis: left straight; right visibly BENT — kinked board, splayed toe, scuffed + cracked top
- const sc=document.createElement("canvas");sc.width=128;sc.height=512;const sx=sc.getContext("2d");
- sx.fillStyle="#d7263d";sx.fillRect(0,0,128,512);
- sx.strokeStyle="rgba(255,255,255,.9)";sx.lineWidth=5;
- for(let i=0;i<16;i++){sx.beginPath();const y0=40+((i*67)%430);
-  sx.moveTo(8+((i*37)%60),y0);sx.lineTo(50+((i*53)%70),y0+26+((i*29)%50));sx.stroke();}
- sx.strokeStyle="#3a0d12";sx.lineWidth=9;sx.beginPath(); // dark crack across the kink
- sx.moveTo(4,300);sx.lineTo(48,322);sx.lineTo(82,306);sx.lineTo(124,330);sx.stroke();
- sx.fillStyle="rgba(40,20,16,.55)";
- for(let i=0;i<10;i++)sx.fillRect((i*41)%110,20+((i*83)%460),14,7);
- const scuffTex=new THREE.CanvasTexture(sc);
- const bentMat=new THREE.MeshStandardMaterial({map:scuffTex,roughness:.7,flatShading:true});
- for(let s=-1;s<=1;s+=2){
-  const ski=new THREE.Group(),bent=s>0,mat=bent?bentMat:red;
-  if(!bent){
-   const board=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,5.9),mat);board.castShadow=true;ski.add(board);
-   const nose=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,1.25),mat);
-   nose.position.set(0,.34,-3.4);nose.rotation.x=.62;nose.castShadow=true;ski.add(nose);
-   const stripe=new THREE.Mesh(new THREE.BoxGeometry(.64,.05,5.9),navy);
-   stripe.position.y=.1;ski.add(stripe);
-  }else{
-   // rear segment flat, front segment kinked UP 30° and splayed outward — unmistakably bent
-   const rear=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,3.5),mat);
-   rear.position.z=1.2;rear.castShadow=true;ski.add(rear);
-   const front=new THREE.Group();front.position.set(0,0,-.55);
-   const fboard=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,2.6),mat);
-   fboard.position.z=-1.3;fboard.castShadow=true;front.add(fboard);
-   const nose=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,1.1),mat);
-   nose.position.set(0,.3,-2.95);nose.rotation.x=.75;front.add(nose);
-   front.rotation.x=.64;front.rotation.y=-.38;ski.add(front);
-   // white stress splinters bursting from the kink
-   for(let i=0;i<9;i++){const sp=new THREE.Mesh(new THREE.TetrahedronGeometry(.13+((i*7)%5)*.05),E(0xffffff,.7));
-    sp.position.set(((i*37)%10-5)*.09,.16+((i*23)%6)*.07,-.55+((i*31)%8-4)*.1);
-    sp.rotation.set(i*1.3,i*2.1,i*.7);ski.add(sp);}
-   ski.rotation.z=.16;ski.rotation.y=-.1;
-  }
-  ski.position.set(s*1.55,-2.05,-.5);
-  g.add(ski);
-  if(!bent){
-   for(const zz of[-1.9,.9])g.add(tube(new THREE.Vector3(s*.8,-.8,zz),new THREE.Vector3(s*1.55,-1.95,zz),.09,dark));
-  }else{
-   // bent support legs: two-segment, kinked sideways like the ski
-   g.add(tube(new THREE.Vector3(s*.8,-.8,-1.9),new THREE.Vector3(s*1.75,-1.45,-2.15),.09,dark));
-   g.add(tube(new THREE.Vector3(s*1.75,-1.45,-2.15),new THREE.Vector3(s*1.6,-1.95,-1.7),.09,dark));
-   g.add(tube(new THREE.Vector3(s*.8,-.8,.9),new THREE.Vector3(s*1.55,-1.95,.9),.09,dark));
-  }
+ // wheeled gear: two big tundra wheels + tail wheel, magnet hangs between them
+ for(let sd=-1;sd<=1;sd+=2){
+  const wheel=new THREE.Group();
+  const tyre=new THREE.Mesh(new THREE.TorusGeometry(.78,.3,9,18),M(0x1c222b,.85));
+  tyre.rotation.y=Math.PI/2;tyre.castShadow=true;wheel.add(tyre);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.34,12),M(0xffd23e,.45));
+  hub.rotation.z=Math.PI/2;wheel.add(hub);
+  for(let i=0;i<5;i++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.1,.72,.12),M(0xe8eef4,.5));
+   spoke.rotation.x=i*1.257;wheel.add(spoke);}
+  wheel.scale.setScalar(.88);wheel.position.set(sd*2.28,-1.34,-.55);g.add(wheel);
+  g.add(tube(new THREE.Vector3(sd*.72,-.75,-1.55),new THREE.Vector3(sd*2.28,-1.32,-.55),.09,dark));
+  g.add(tube(new THREE.Vector3(sd*.72,-.75,.45),new THREE.Vector3(sd*2.28,-1.32,-.55),.09,dark));
  }
- const tailSki=new THREE.Mesh(new THREE.BoxGeometry(.45,.12,1.7),red);
- tailSki.position.set(0,-.75,4.4);g.add(tailSki);
+ const tailWheel=new THREE.Mesh(new THREE.TorusGeometry(.34,.15,8,14),M(0x1c222b,.85));
+ tailWheel.rotation.y=Math.PI/2;tailWheel.position.set(0,-.95,4.35);g.add(tailWheel);
+ g.add(tube(new THREE.Vector3(0,-.35,4.1),new THREE.Vector3(0,-.95,4.35),.07,dark));
  return g;
 }
 function keeper(x,z,ry=0,sc=1.12){
@@ -1058,10 +1329,11 @@ function dial(lab,val,ang){ if(lab==="CTRL")val="LVL";
  const cfg={
   STALL:{nums:["40","60","80","100"],zones:[["#ff5a4e",-120,-55],["#39d6a0",-55,35],["#f5c542",35,120]],unit:"KM/H"},
   CTRL:{nums:["L","","R"],zones:[["#9fd8f2",-120,120]],unit:"ROLL"},
-  SKI:{nums:["OK","","BENT"],zones:[["#39d6a0",-120,-20],["#f5c542",-20,45],["#ff5a4e",45,120]],unit:"R SKI"},
+  COIL:{nums:["OK","","CRACK"],zones:[["#39d6a0",-120,-20],["#f5c542",-20,45],["#ff5a4e",45,120]],unit:"COIL"},
   FLAP:{nums:["0","10","20","30"],zones:[["#39d6a0",-120,60],["#f5c542",60,120]],unit:"DEG"},
   FUEL:{nums:["E","1/2","F"],zones:[["#ff5a4e",-120,-70],["#f5c542",-70,-25],["#39d6a0",-25,120]],unit:"LITRES"},
-  ICE:{nums:["6","9","14","20"],zones:[["#ff5a4e",-120,-45],["#f5c542",-45,15],["#39d6a0",15,120]],unit:"CM"}
+  LOAD:{nums:["6","12","18","24"],zones:[["#39d6a0",-120,-20],["#f5c542",-20,55],["#ff5a4e",55,120]],unit:"TONNES"},
+  SWING:{nums:["0","9","23","35"],zones:[["#39d6a0",-120,0],["#f5c542",0,70],["#ff5a4e",70,120]],unit:"DEG"}
  }[lab]||{nums:[],zones:[["#9fd8f2",-120,120]],unit:""};
  const P=(a,r)=>[40+r*Math.sin(a*Math.PI/180),40-r*Math.cos(a*Math.PI/180)];
  const arc=(a1,a2,r)=>{const [x1,y1]=P(a1,r),[x2,y2]=P(a2,r);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
@@ -1073,7 +1345,7 @@ function dial(lab,val,ang){ if(lab==="CTRL")val="LVL";
   nums+=`<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="${n.length>2?7.5:9}" font-weight="900" fill="#eaf6ff">${n}</text>`;});
  const zones=cfg.zones.map(z=>`<path d="${arc(z[1],z[2],30.5)}" fill="none" stroke="${z[0]}" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>`).join("");
  const screws=[45,135,225,315].map(a=>{const [x,y]=P(a,36.5);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="#c8d6e2" stroke="#173a63" stroke-width="1"/><line x1="${(x-1.5).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+1.5).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#173a63" stroke-width="1"/>`;}).join("");
- const warn=(lab==="SKI"&&val==="BENT")||(lab==="STALL"&&+val>=74);
+ const warn=(lab==="COIL"&&val==="CRACK")||(lab==="STALL");
  return `<div class="dial"><svg width="80" height="80" viewBox="0 0 80 80">
   <defs><radialGradient id="fc${lab}" cx="42%" cy="34%"><stop offset="0%" stop-color="#33597f"/><stop offset="62%" stop-color="#122a47"/><stop offset="100%" stop-color="#050f1e"/></radialGradient>
   <linearGradient id="bz${lab}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="38%" stop-color="#aebfd0"/><stop offset="62%" stop-color="#e8f1f8"/><stop offset="100%" stop-color="#5f7c96"/></linearGradient></defs>
@@ -1094,7 +1366,7 @@ function airframeSVG(bent=true){
  <rect x="28" y="34" width="34" height="17" rx="8" fill="#d7263d"/><rect x="248" y="34" width="34" height="17" rx="8" fill="#d7263d"/>
  <rect x="104" y="98" width="102" height="12" rx="6" fill="#fff6e6" stroke="#173a63" stroke-width="3"/>
  <circle cx="155" cy="30" r="11" fill="#1d4e6e" stroke="#9fd8f2" stroke-width="2"/>
- <text x="155" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#173a63">GL-27</text>
+ <text x="155" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#173a63">ML-9</text>
  <rect x="126" y="18" width="9" height="76" rx="4" fill="#39d6c0" stroke="#08182c" stroke-width="2"/>
  <g transform="rotate(${bent?13:0} 180 56)"><rect x="175" y="18" width="9" height="76" rx="4" fill="${bent?"#ff5a4e":"#39d6c0"}" stroke="#08182c" stroke-width="2"/></g>
  <text x="104" y="14" font-size="14" font-weight="900" fill="#5ee0b8">SKI OK</text>
@@ -1117,137 +1389,509 @@ function columns(o){
  <div class="thesis"><h1>${o.thesis}</h1><p>${o.sub}</p><div class="tape">005&nbsp;&nbsp;<b>${o.hdg}</b>&nbsp;&nbsp;045</div></div>
  ${prog}
  ${o.board||""}
- <div class="cream check"><div class="name">❄ GLASS<b>LAKE</b></div><div class="sub">${o.ident}</div><ul>${o.checks}</ul></div>
+ <div class="cream check"><div class="name">🧲 MAGNET<b>LIFT</b></div><div class="sub">${o.ident}</div><ul>${o.checks}</ul></div>
  <div class="cream call"><h3>${o.callTitle||"YOUR CALL"}</h3>${o.opts}</div>
  ${tapeV("left","SPEED",o.spd,"KM/H",o.spdStatus,o.spdPct,o.spdMarks,false)}
  ${tapeV("right",o.rLab,o.rVal,o.rUnit,o.rStatus,o.rPct,o.rMarks,true)}
  ${o.markers||""}
- ${o.speech?`<div class="cream speech" style="padding:8px 13px"><span style="display:block;font-size:14px;letter-spacing:2px;color:#7a5a28;font-weight:900">OLD PIET · ICE KEEPER</span><span style="font-size:18.5px;font-weight:800;line-height:1.16;color:#173a63">${o.speech}</span></div>`:""}
+ ${o.speech?`<div class="cream speech" style="padding:8px 13px"><span style="display:block;font-size:14px;letter-spacing:2px;color:#7a5a28;font-weight:900">MARA VOSS · YARDMASTER</span><span style="font-size:18.5px;font-weight:800;line-height:1.16;color:#173a63">${o.speech}</span></div>`:""}
  ${o.payoff?`<div class="payoff">${o.payoff}</div>`:o.cause?`<div class="cause">${o.cause}</div>`:""}
  ${o.cockpit===false?"":`<div class="binnacle"><div class="dials">${o.dials}</div><div class="divider"></div>
   <div class="airmini"><h3>${o.airTitle}</h3><div class="math">${o.math}</div></div></div>`}
- <div class="strip"><div>1,296 LANDINGS · 48 LAKES · 6 THAWS · <b>212 M BEST SKID</b></div><div>1/2 CHOOSE · ←→ SKID · ENTER NEXT</div></div>`;
+ <div class="strip"><div>1,296 LIFTS · 48 YARDS · 6 STORMS · <b>18 T HEAVIEST CAR</b></div><div>1/2 CHOOSE · ←→ SWING · ENTER NEXT</div></div>`;
 }
 function opt(id,cls,k,title,body){return `<div class="opt ${cls}" id="${id}"><span class="k">${k}</span><b>${title}</b><p>${body}</p></div>`;}
 
 
 const scenes={};
+
+/* ===== MAGNETLIFT scene kit: canyon sunset, bridge, railcar, horseshoe magnet ===== */
+function canyon(scene,groundY=-6.2,patches=true){
+ const gnd=new THREE.Mesh(new THREE.CircleGeometry(260,40),M(0x8c4630,.95));
+ gnd.rotation.x=-Math.PI/2;gnd.position.y=groundY;gnd.receiveShadow=true;scene.add(gnd);
+ // patchwork plateau: scrub, sand, olive fields — saturated, edge to edge
+ const cols=[0xd97a3a,0xb84a2e,0xe09a4a,0x8c9a3e,0xc46a34,0xa85a30];
+ for(let i=0;i<(patches?64:0);i++){
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(7+rnd()*15,9+rnd()*16,1.1,7),M(cols[i%6],.95));
+  const a=rnd()*6.28,r=26+rnd()*105;
+  p.position.set(Math.cos(a)*r,-5.9+rnd()*.5,-42+Math.sin(a)*r*.62);
+  p.scale.z=.62;p.rotation.y=rnd()*3;p.receiveShadow=true;scene.add(p);
+ }
+ // canyon trench: stepped strata walls down to a teal river, diagonal through frame
+ const river=new THREE.Mesh(new THREE.PlaneGeometry(300,15),
+  new THREE.MeshStandardMaterial({color:0x1d9e9e,roughness:.18,metalness:.25,flatShading:true}));
+ river.rotation.x=-Math.PI/2;river.rotation.z=.16;river.position.set(0,-15.5,-58);
+ river.receiveShadow=true;if(patches)scene.add(river);
+ const glint=new THREE.Mesh(new THREE.PlaneGeometry(300,4.5),
+  new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.4}));
+ glint.rotation.x=-Math.PI/2;glint.rotation.z=.16;glint.position.set(0,-15.3,-59);if(patches)scene.add(glint);
+ const strata=[0xe88a4a,0xc65a32,0xa84a2e,0x8c3a28,0xd97a3a];
+ for(let side=-1;side<=1;side+=2)for(let i=0;i<(patches?26:0);i++){
+  const x=-128+i*10.2+(rnd()-.5)*4, zc=-58+Math.tan(.16)*x;
+  for(let lv=0;lv<4;lv++){
+   const w=new THREE.Mesh(new THREE.BoxGeometry(10.6,2.6,4.6-lv*.7),M(strata[(i+lv)%5],.95));
+   w.position.set(x,-7.6-lv*2.35,zc+side*(9.5-lv*1.15));
+   w.rotation.y=.16+(rnd()-.5)*.06;w.castShadow=true;w.receiveShadow=true;scene.add(w);
+  }
+ }
+ // mesas + far ridge, purple against the sunset
+ ridge(scene,-168,26,30,0x8c4a5e,0x6e5a3e,0xe88a6a,2.4);
+ ridge(scene,-138,15,24,0xb85a34,0x7a8c3a,0xf0a05a,5.1);
+ for(const[mx,mz,mw,mh]of[[-86,-118,44,17],[78,-124,52,20],[-128,-92,36,13],[126,-96,40,14]]){
+  const mesa=new THREE.Mesh(new THREE.CylinderGeometry(mw*.62,mw,mh,7),M(0xc65a32,.95));
+  mesa.position.set(mx,-6+mh/2,mz);mesa.scale.z=.55;mesa.rotation.y=rnd();mesa.castShadow=true;scene.add(mesa);
+  const capTop=new THREE.Mesh(new THREE.CylinderGeometry(mw*.66,mw*.62,1.6,7),M(0xe88a4a,.95));
+  capTop.position.set(mx,-6+mh+.6,mz);capTop.scale.z=.55;capTop.rotation.y=mesa.rotation.y;scene.add(capTop);
+ }
+ // v7: NO low-poly storm at all (syahrul) — storm is forecast chip/time only
+ // warm clouds left
+ for(let i=0;i<7;i++){
+  const cl=new THREE.Mesh(new THREE.SphereGeometry(4+rnd()*4,8,6),M(0xf2b8a0,.95));
+  cl.scale.y=.36;cl.position.set(-105+i*13,38+rnd()*8,-142-rnd()*12);scene.add(cl);
+ }
+}
+function bridge(scene,z=-52,deckY=-3){
+ const g=new THREE.Group();const steel=M(0x8c2e2e,.55),dark=M(0x3a2a26,.7);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(190,1.1,7.5),M(0x6e4a30,.85));
+ deck.position.set(0,deckY,z);deck.castShadow=true;deck.receiveShadow=true;g.add(deck);
+ for(const rz of[-1.1,1.1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(190,.32,.32),
+  new THREE.MeshStandardMaterial({color:0xd8e2ea,roughness:.3,metalness:.7,flatShading:true}));
+  rail.position.set(0,deckY+.85,z+rz);g.add(rail);}
+ for(let i=0;i<48;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(.7,.22,3.6),dark);
+  sl.position.set(-94+i*4,deckY+.62,z);g.add(sl);}
+ // truss sides: top chord + diagonals, both faces
+ for(const fz of[-3.4,3.4]){
+  const chord=new THREE.Mesh(new THREE.BoxGeometry(190,.65,.65),steel);
+  chord.position.set(0,deckY+5.6,z+fz);chord.castShadow=true;g.add(chord);
+  for(let i=0;i<24;i++){
+   const x=-92+i*8;
+   g.add(tube(new THREE.Vector3(x,deckY+.4,z+fz),new THREE.Vector3(x+8,deckY+5.6,z+fz),.3,steel));
+   g.add(tube(new THREE.Vector3(x,deckY+5.6,z+fz),new THREE.Vector3(x+8,deckY+.4,z+fz),.3,steel));
+   const post=new THREE.Mesh(new THREE.BoxGeometry(.55,5.6,.55),steel);
+   post.position.set(x,deckY+3,z+fz);g.add(post);
+  }
+ }
+ // stone piers down into the canyon
+ for(const px of[-58,-20,20,58]){
+  const pier=new THREE.Mesh(new THREE.BoxGeometry(5.5,13,6.5),M(0x9a7a5e,.95));
+  pier.position.set(px,deckY-6.8,z);pier.castShadow=true;g.add(pier);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(7,1.4,8),M(0xb08a66,.95));
+  cap.position.set(px,deckY-1.1,z);g.add(cap);
+ }
+ // bridge crew: tiny figures + lamps waiting mid-span
+ for(let i=0;i<5;i++){const k=keeper(-8+i*4.2,z+2.7,0,.62);k.position.y=deckY+.6;g.add(k);}
+ scene.add(g);return g;
+}
+function railcar(label="18 t"){
+ const g=new THREE.Group();
+ const bodyM=new THREE.MeshStandardMaterial({color:0x1d6e7a,roughness:.5,metalness:.25,flatShading:true});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(3.7,3.3,11.4),bodyM);
+ body.castShadow=true;g.add(body);
+ // ribbed steel sides
+ for(let sd=-1;sd<=1;sd+=2)for(let i=0;i<13;i++){
+  const rib=new THREE.Mesh(new THREE.BoxGeometry(.14,3.3,.34),M(0x15525e,.55));
+  rib.position.set(sd*1.88,0,-5.2+i*.87);g.add(rib);
+ }
+ // arched roof + roofwalk
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(4.0,.42,11.7),M(0x74331f,.6));
+ roof.position.y=1.92;roof.castShadow=true;g.add(roof);
+ const roofTop=new THREE.Mesh(new THREE.BoxGeometry(2.6,.34,11.5),M(0x5e2c1e,.6));
+ roofTop.position.y=2.28;roofTop.castShadow=true;g.add(roofTop);
+ const walk=new THREE.Mesh(new THREE.BoxGeometry(1.1,.13,11.2),M(0x6e4a30,.85));
+ walk.position.y=2.5;g.add(walk);
+ // side lettering: 18 t huge, readable at thumbnail
+ const c=document.createElement("canvas");c.width=1024;c.height=320;const x=c.getContext("2d");
+ x.textAlign="center";x.textBaseline="middle";
+ x.font="900 208px Arial";x.lineWidth=16;x.strokeStyle="#0d3440";
+ x.strokeText(label,512,128);x.fillStyle="#ffffff";x.fillText(label,512,128);
+ x.font="900 74px Arial";x.fillStyle="#ffd23e";x.fillText("STEEL · YARD 37",512,262);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ for(let sd=-1;sd<=1;sd+=2){
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(7.6,2.38),
+   new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+  sign.position.set(sd*1.97,.05,0);sign.rotation.y=sd*Math.PI/2;g.add(sign);
+  const door=new THREE.Mesh(new THREE.BoxGeometry(.1,2.7,2.5),M(0xd7263d,.55));
+  door.position.set(sd*1.9,-.15,3.6);g.add(door);
+ }
+ // ends + couplers
+ for(let e=-1;e<=1;e+=2){
+  const end=new THREE.Mesh(new THREE.BoxGeometry(3.5,3.3,.3),M(0x15525e,.55));
+  end.position.z=e*5.8;g.add(end);
+  const coup=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,1.1),M(0x22303e,.6));
+  coup.position.set(0,-1.15,e*6.35);g.add(coup);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.3,9,7),E(0xffc84d,1.7));
+  lamp.position.set(1.35,1.25,e*5.98);g.add(lamp);
+ }
+ // bogies: wheels hanging in the air — proof it is flying, not rolling
+ for(const bz of[-4.1,4.1]){
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(3.1,.55,2.9),M(0x22303e,.65));
+  frame.position.set(0,-1.95,bz);frame.castShadow=true;g.add(frame);
+  for(const wz of[-.95,.95])for(let sd=-1;sd<=1;sd+=2){
+   const wh=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.3,16),M(0x1c222b,.55));
+   wh.rotation.z=Math.PI/2;wh.position.set(sd*1.45,-2.6,bz+wz);wh.castShadow=true;g.add(wh);
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,7,18),
+    new THREE.MeshStandardMaterial({color:0xc8d6e2,roughness:.3,metalness:.7,flatShading:true}));
+   rim.rotation.y=Math.PI/2;rim.position.set(sd*1.62,-2.6,bz+wz);g.add(rim);
+  }
+ }
+ return g;
+}
+function magnetRig(pl,swing=.2,label="18 t"){
+ // v2: horseshoe in the YZ plane — arch profile face-on from the plane's side,
+ // legs fore-aft planted on the railcar roof. NO cable. Arch top sits below
+ // the belly so the whole red arch silhouette reads, plane high above the roof.
+ const rig=new THREE.Group();pl.add(rig);
+ const redM=new THREE.MeshStandardMaterial({color:0xd7263d,roughness:.42,metalness:.2,flatShading:true});
+ const steelM=new THREE.MeshStandardMaterial({color:0xe8eef4,roughness:.28,metalness:.75,flatShading:true});
+ const copperM=new THREE.MeshStandardMaterial({color:0xe08a3e,roughness:.35,metalness:.65,flatShading:true});
+ // saddle under the belly + four mount beams belly -> saddle/arch shoulders
+ const saddle=new THREE.Mesh(new THREE.BoxGeometry(1.25,.45,1.9),M(0x22303e,.55));
+ saddle.position.y=-1.42;saddle.castShadow=true;rig.add(saddle);
+ for(const mz of[-1,1])for(const mx of[-1,1])
+  rig.add(tube(new THREE.Vector3(mx*.62,-.8,mz*1.15),new THREE.Vector3(mx*.35,-1.45,mz*.75),.16,M(0x22303e,.6)));
+ // the U: half-torus in the YZ plane, arch top below the belly, legs down
+ const shoe=new THREE.Mesh(new THREE.TorusGeometry(2.2,.5,12,30,Math.PI),redM);
+ shoe.rotation.y=Math.PI/2;shoe.position.y=-3.8;shoe.castShadow=true;rig.add(shoe);
+ // straight red leg extensions arch-end -> roof, copper coil wraps around them
+ for(const lz of[-2.2,2.2]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.95,2.2,.95),redM);
+  leg.position.set(0,-4.9,lz);leg.castShadow=true;rig.add(leg);
+  for(let i=0;i<4;i++){
+   const wrap=new THREE.Mesh(new THREE.TorusGeometry(.6,.15,8,18),copperM);
+   wrap.rotation.x=Math.PI/2;wrap.position.set(0,-4.15-i*.42,lz);wrap.castShadow=true;rig.add(wrap);
+  }
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(1.2,.5,1.2),steelM);
+  cap.position.set(0,-5.66,lz);cap.castShadow=true;rig.add(cap);
+  const bite=new THREE.Mesh(new THREE.BoxGeometry(1.35,.16,1.35),E(0xffe27a,1.5));
+  bite.position.set(0,-5.97,lz);rig.add(bite);
+ }
+ // cracked coil on the rear leg (camera side, -X): dark split + sparks
+ const crackM=M(0x2a0a0e,.7);
+ for(let i=0;i<4;i++){const seg=new THREE.Mesh(new THREE.BoxGeometry(.3,.62,.16),crackM);
+  seg.position.set(-.55,-4.55-i*.3,2.2+(i%2?.14:-.14));seg.rotation.x=.5-i*.32;rig.add(seg);}
+ for(let i=0;i<9;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.07,.55+rnd()*.5,.07),E(0xffe27a,2.2));
+  const a=i/9*6.28;sp.position.set(-.62+Math.cos(a)*.24,-5.15+Math.sin(a)*.42,2.2+(rnd()-.5)*.55);
+  sp.rotation.set(rnd()*3,rnd()*3,rnd()*3);rig.add(sp);}
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffc84d,
+  transparent:true,opacity:.5,depthWrite:false}));
+ glow.position.set(-.65,-5.15,2.2);glow.scale.set(1.5,1.5,1);rig.add(glow);
+ // railcar pivots at the roof contact — swing reads against the plane
+ const pivot=new THREE.Group();pivot.position.y=-5.99;pivot.rotation.z=swing;rig.add(pivot);
+ const car=railcar(label);car.scale.setScalar(.86);car.position.y=-2.17;pivot.add(car);
+ return rig;
+}
+function crateStack(scene,x,y,z,n=6){
+ for(let i=0;i<n;i++){
+  const cr=new THREE.Mesh(new THREE.BoxGeometry(2.5,2.5,2.5),M(i%2?0xb07a45:0x9a6a3a,.85));
+  cr.position.set(x+(i%3)*2.7,y+1.25+Math.floor(i/3)*2.6,z+(i%2)*.7);
+  cr.rotation.y=(rnd()-.5)*.24;cr.castShadow=true;scene.add(cr);
+  const band=new THREE.Mesh(new THREE.BoxGeometry(2.56,.4,2.56),M(0x6e4a30,.85));
+  band.position.copy(cr.position);band.rotation.y=cr.rotation.y;scene.add(band);
+ }
+}
+function yardTracks(scene){
+ for(const[tx,tz,ry]of[[-46,6,.5],[48,4,-.45],[-58,-22,.18],[60,-24,-.15]]){
+  const g=new THREE.Group();
+  for(const rz of[-1.1,1.1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(64,.3,.3),
+   new THREE.MeshStandardMaterial({color:0xd8e2ea,roughness:.3,metalness:.7,flatShading:true}));
+   rail.position.set(0,.35,rz);g.add(rail);}
+  for(let i=0;i<17;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(.7,.2,3.6),M(0x4a3424,.9));
+   sl.position.set(-30+i*3.75,.12,0);g.add(sl);}
+  g.position.set(tx,-5.4,tz);g.rotation.y=ry;scene.add(g);
+ }
+ // parked cars on the yard tracks
+ const p1=railcar("12 t");p1.position.set(-52,-1.6,-20);p1.rotation.y=.18;scene.add(p1);
+ const p2=railcar("6 t");p2.position.set(56,-1.6,-26);p2.rotation.y=-.15;scene.add(p2);
+}
+
+
+/* ===== MAGNETLIFT v5 geography: A yard -> canyon/broken bridge -> B rails =====
+   Local route coords: forward is -Z. A is +Z, B is -Z. The rail line is one
+   straight line interrupted by the canyon; the plane flies the missing span. */
+function routeSign(parent,title,sub,x,z,ry=0,scale=1,accent="#ffd23e"){
+ const g=new THREE.Group();g.position.set(x,-5.5,z);g.rotation.y=ry;g.scale.setScalar(scale);
+ const c=document.createElement("canvas");c.width=640;c.height=240;const q=c.getContext("2d");
+ q.fillStyle="#173a63";q.fillRect(0,0,640,240);
+ q.strokeStyle=accent;q.lineWidth=14;q.strokeRect(10,10,620,220);
+ q.textAlign="center";q.textBaseline="middle";
+ q.fillStyle="#ffffff";q.font="900 76px Arial";q.fillText(title,320,82);
+ q.fillStyle=accent;q.font="900 43px Arial";q.fillText(sub,320,168);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ const board=new THREE.Mesh(new THREE.BoxGeometry(11.5,4.3,.35),M(0x10283f,.6));
+ board.position.y=5.4;board.castShadow=true;g.add(board);
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(11.1,4.0),
+  new THREE.MeshBasicMaterial({map:tex}));
+ face.position.set(0,5.4,.2);g.add(face);
+ for(const px of[-4.4,4.4]){const post=new THREE.Mesh(new THREE.BoxGeometry(.55,5.6,.55),M(0x4a3424,.85));
+  post.position.set(px,2.4,-.25);post.castShadow=true;g.add(post);}
+ parent.add(g);return g;
+}
+function trackLine(parent,x,z,len,y=-5.35){
+ const g=new THREE.Group();g.position.set(x,y,z);
+ const ballast=new THREE.Mesh(new THREE.BoxGeometry(4.6,.28,len),M(0x6e5546,.95));
+ ballast.position.y=-.05;ballast.receiveShadow=true;g.add(ballast);
+ for(const rx of[-1.1,1.1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.32,.34,len),
+  new THREE.MeshStandardMaterial({color:0xe8eef4,roughness:.25,metalness:.75,flatShading:true}));
+  rail.position.set(rx,.34,0);rail.castShadow=true;g.add(rail);}
+ const n=Math.max(3,Math.floor(len/3.4));
+ for(let i=0;i<=n;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(3.7,.22,.72),M(0x4a3424,.9));
+  sl.position.set(0,.12,-len/2+i*(len/n));sl.receiveShadow=true;g.add(sl);}
+ parent.add(g);return g;
+}
+function bridgeStub(parent,z0,z1){
+ const g=new THREE.Group();const len=Math.abs(z1-z0),zc=(z0+z1)/2;
+ const steel=M(0x8c2e2e,.55),dark=M(0x3a2a26,.7);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(7.6,1.0,len),M(0x6e4a30,.85));
+ deck.position.set(0,-4.55,zc);deck.castShadow=true;deck.receiveShadow=true;g.add(deck);
+ for(const rx of[-1.1,1.1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.32,.34,len),
+  new THREE.MeshStandardMaterial({color:0xe8eef4,roughness:.25,metalness:.75,flatShading:true}));
+  rail.position.set(rx,-3.86,zc);g.add(rail);}
+ const n=Math.max(3,Math.floor(len/3.2));
+ for(let i=0;i<=n;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(3.7,.22,.72),dark);
+  sl.position.set(0,-4.02,z0+(z1-z0)*i/n);g.add(sl);}
+ for(const fx of[-3.45,3.45]){
+  const chord=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,len),steel);
+  chord.position.set(fx,.35,zc);chord.castShadow=true;g.add(chord);
+  const segs=Math.max(2,Math.round(len/5));
+  for(let i=0;i<segs;i++){
+   const za=z0+(z1-z0)*i/segs,zb=z0+(z1-z0)*(i+1)/segs;
+   g.add(tube(new THREE.Vector3(fx,-4.0,za),new THREE.Vector3(fx,.35,zb),.27,steel));
+   g.add(tube(new THREE.Vector3(fx,.35,za),new THREE.Vector3(fx,-4.0,zb),.27,steel));
+   const post=new THREE.Mesh(new THREE.BoxGeometry(.5,4.6,.5),steel);
+   post.position.set(fx,-1.85,za);g.add(post);
+  }
+ }
+ // stone pier under the landward end; jagged torn beams at the gap end
+ const pier=new THREE.Mesh(new THREE.BoxGeometry(6.2,11.5,5.2),M(0x9a7a5e,.95));
+ pier.position.set(0,-10.4,z0);pier.castShadow=true;g.add(pier);
+ for(const fx of[-3.45,-1.1,1.1,3.45]){
+  const dir=z1>z0?1:-1;
+  g.add(tube(new THREE.Vector3(fx,-3.8,z1),new THREE.Vector3(fx+(rnd()-.5)*1.4,-5.6-rnd()*1.6,z1+dir*(2.2+rnd()*1.8)),.24,steel));
+ }
+ // red warning lamps on the torn end
+ for(const fx of[-3.45,3.45]){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),E(0xff3b30,2.0));
+  lamp.position.set(fx,.85,z1);g.add(lamp);}
+ parent.add(g);return g;
+}
+function routeGeography(scene,ox,oz,angle,aEdge,bEdge){
+ const g=new THREE.Group();g.position.set(ox,0,oz);g.rotation.y=angle;scene.add(g);
+ const gapC=(aEdge+bEdge)/2,gapW=Math.abs(aEdge-bEdge);
+ // canyon floor + river far below the plateaus
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(280,gapW+34),M(0x74331f,.95));
+ floor.rotation.x=-Math.PI/2;floor.position.set(0,-16.2,gapC);floor.receiveShadow=true;g.add(floor);
+ const river=new THREE.Mesh(new THREE.PlaneGeometry(280,16),
+  new THREE.MeshStandardMaterial({color:0x1d9e9e,roughness:.16,metalness:.25,flatShading:true}));
+ river.rotation.x=-Math.PI/2;river.position.set(0,-15.75,gapC);river.receiveShadow=true;g.add(river);
+ const glint=new THREE.Mesh(new THREE.PlaneGeometry(280,3.2),
+  new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.42}));
+ glint.rotation.x=-Math.PI/2;glint.position.set(0,-15.62,gapC-1.2);g.add(glint);
+ // A and B plateaus: same height, one straight rail line, canyon between
+ const plateau=(edge,dir,depth,col)=>{
+  const top=new THREE.Mesh(new THREE.BoxGeometry(280,11,depth),M(col,.95));
+  top.position.set(0,-11,edge+dir*depth/2);top.receiveShadow=true;top.castShadow=true;g.add(top);
+  const cols=[0xd97a3a,0xe09a4a,0x8c9a3e,0xc46a34,0xb84a2e];
+  for(let i=0;i<42;i++){
+   const px=-128+rnd()*256,pz=edge+dir*(14+rnd()*(depth-20));
+   if(Math.abs(px)<10)continue; // keep the rail line clear
+   const p=new THREE.Mesh(new THREE.CylinderGeometry(6+rnd()*13,8+rnd()*14,.55,7),M(cols[i%5],.95));
+   p.position.set(px,-5.42,pz);p.scale.z=.62;p.rotation.y=rnd()*3;p.receiveShadow=true;g.add(p);
+  }
+  // stepped strata cliff face dropping into the canyon
+  const strata=[0xe88a4a,0xc65a32,0xa84a2e,0x8c3a28,0xd97a3a];
+  for(let i=0;i<27;i++){const x=-130+i*10+(rnd()-.5)*3;
+   for(let lv=0;lv<4;lv++){
+    const w=new THREE.Mesh(new THREE.BoxGeometry(10.4,2.7,3.8-lv*.55),M(strata[(i+lv)%5],.95));
+    w.position.set(x,-7.0-lv*2.55,edge-dir*(0.7+lv*0.75));
+    w.rotation.y=(rnd()-.5)*.05;w.castShadow=true;w.receiveShadow=true;g.add(w);
+   }}
+ };
+ plateau(aEdge,1,96,0xc65a32);   // A: +Z
+ plateau(bEdge,-1,96,0xb85a34);  // B: -Z
+ // fallen middle span in the river: proof the bridge is out
+ const fallen=new THREE.Group();fallen.position.set(7,-14.4,gapC+1);fallen.rotation.set(.22,.5,.3);
+ const fsteel=M(0x74302e,.6);
+ const fdeck=new THREE.Mesh(new THREE.BoxGeometry(7.4,.9,17),M(0x5e4030,.85));
+ fdeck.castShadow=true;fallen.add(fdeck);
+ for(const fx of[-3.4,3.4]){
+  const chord=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,17),fsteel);
+  chord.position.set(fx,3.6,0);fallen.add(chord);
+  for(let i=0;i<4;i++){const za=-8.5+i*4.25,zb=za+4.25;
+   fallen.add(tube(new THREE.Vector3(fx,0,za),new THREE.Vector3(fx,3.6,zb),.26,fsteel));
+   fallen.add(tube(new THREE.Vector3(fx,3.6,za),new THREE.Vector3(fx,0,zb),.26,fsteel));}
+ }
+ g.add(fallen);
+ // pine clusters on both plateaus, clear of the rail line and the gap
+ const trunkM=M(0x4a3424,.9),pineM=M(0x1e5c46,.9),pine2M=M(0x2a7a52,.9);
+ for(let i=0;i<110;i++){
+  const side=i%2?1:-1,edge=side>0?aEdge:bEdge;
+  const px=(rnd()<.5?-1:1)*(13+rnd()*105),pz=edge+side*(6+rnd()*78);
+  const h=3.4+rnd()*3.6;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.34,1.5,6),trunkM);
+  trunk.position.set(px,-4.8,pz);g.add(trunk);
+  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5+rnd()*1.1,h,7),i%3?pineM:pine2M);
+  crown.position.set(px,-5.5+1.2+h/2,pz);crown.castShadow=true;g.add(crown);
+ }
+ return g;
+}
+
 function buildCover(){
- const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcfe4f2,95,310);
- sky(scene,0x2c5a8c,0x9fd0ea,0xffd9a8);
- lights(scene,new THREE.Vector3(60,42,-80));
- snowGround(scene);mountains(scene,-155,300,0x4a6f9e,0xffffff);
- lake(scene,-2,-36,64,66);
- villageBig(scene,25,-55);
- village(scene,-54,-74,6,9);
- forest(scene,900,{x0:-110,x1:110,z0:-128,z1:28,keep:(x,z)=>((x+2)/66)**2+((z+36)/68)**2<1.1||(x>8&&x<56&&z>-78&&z<-42)});
- // BEFORE CONTACT: skis still in the air, shadow on the ice below
- const pl=plane();pl.scale.setScalar(1.3);pl.position.set(-7,7.9,-12);pl.rotation.set(.1,.38,-.2);scene.add(pl);
- // old crack front already running directional from the touchdown scar toward the village
- crackDirectional(scene,-6,-20,16,-49);
- // melt pool: dark open water on the float-long path
- meltPool(scene,18,-27,10,5.8);
- scene.add(keeper(1,-36,-.5,2.0));scene.add(keeper(19,-44,-.3,1.5));
- const cam=new THREE.PerspectiveCamera(46,W/H,.1,700);
- cam.position.set(0,15,28);cam.lookAt(2,0,-36);
+ // FRAME 1 — THE DILEMMA AT A: car just lifted off the Yard 37 rails (A).
+ // One straight rail line runs A -> broken bridge over the canyon -> B far
+ // rails. The missing span is why the whole car must fly.
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe88a5a,120,390);
+ sky(scene,0x3a2a6e,0xf28a5a,0xffd9a0);
+ lights(scene,new THREE.Vector3(-62,40,-78),0xffb066);
+ canyon(scene,-16.6,false); // mesas, storm bank, far ridge only
+ const route=routeGeography(scene,-8,-14,-.95,4,-34);
+ trackLine(route,0,34,60);          // A rails under the car, ending at the cliff
+ trackLine(route,0,-59,50);         // B rails, far side, same straight line
+ trackLine(route,-15,34,52);        // A siding
+ trackLine(route,16,-62,44);        // B siding
+ bridgeStub(route,4,-8);            // A stub, torn end over the canyon
+ bridgeStub(route,-34,-22);         // B stub, torn end facing it
+ routeSign(route,"A · YARD 37","CAR LIFTS HERE",-14,15,.12,.92);
+ routeSign(route,"B · FAR RAILS","SET HER HERE",8,-45,-.1,.8,"#5ee0b8");
+ const parkedA=railcar("12 t");parkedA.position.set(-15,-1.72,34);route.add(parkedA);
+ const parkedB=railcar("6 t");parkedB.position.set(16,-1.72,-66);route.add(parkedB);
+ crateStack(route,-24,-5.5,24,6);
+ crateStack(route,22,-5.5,-46,4);
+ {const k=keeper(7,-44,-.5,1.55);k.position.y=-5.5;route.add(k);
+  const k2=keeper(10,-52,-.2,1.4);k2.position.y=-5.5;route.add(k2);
+  const k3=keeper(-8,10,.4,1.6);k3.position.y=-5.5;route.add(k3);}
+ village(scene,34,-88,9,15);village(scene,-62,-78,7,12);
+ forest(scene,420,{x0:-125,x1:125,z0:-135,z1:-82,y:()=>-5.7,keep:(x,z)=>(x>14&&x<62&&z>-102&&z<-70)||(x<-40&&x>-86&&z>-94&&z<-62)});
+ // THE SUBJECT: magnet on the roof, car just clear of the A rails, nose to B
+ const pl=plane("ML-9");pl.scale.setScalar(1.78);
+ pl.position.set(-6.2,13.1,-9.5);pl.rotation.set(.04,-.95,-.2);scene.add(pl);
+ magnetRig(pl,.21,"18 t");
+ const cam=new THREE.PerspectiveCamera(44,W/H,.1,800);
+ cam.position.set(5,27,49);cam.lookAt(0,-1,-38);
  hud.innerHTML=columns({
-  thesis:"THE LAKE IS THE RUNWAY.<br><b>AND IT IS CRACKING.</b>",sub:"Velmara · mail for the village",hdg:"023°",
-  ident:"LANDING 814 OF 1,296 · SKI-MAIL GL-27",
-  checks:'<li class="done"><span class="box">✓</span>Mail aboard</li><li class="done"><span class="box">✓</span>Skis down · R ski bent</li><li class="todo"><span class="box">☐</span>Stop before the houses</li><li class="bonus"><span class="box">★</span>Bonus: touch under 80</li>',
-  progress:{lab:"CRACK RACE · FRONT <b>118 M</b> · HOUSES <b>149 M</b> · 79%",pct:79,left:"TOUCHDOWN SCAR",right:"VILLAGE"},
-  spd:118,spdStatus:"TOO FAST",spdPct:12,
-  spdMarks:[{p:12,t:"118"},{p:52,t:"82",line:1},{p:68,t:"74",line:1},{p:88,t:"68"}],
-  fault:"",callTitle:"YOUR CALL",
-  opts:opt("c1","fast","1","TOUCH DOWN FAST","<span class=n>118 km/h</span> · load drives cracks <span class=n>+75 m</span> — 44 m past houses")+opt("c2","float sel","2","FLOAT LONG","<span class=n>74 km/h</span> · cracks stop <span class=n>31 m</span> short — but the pool is open water, ice thin in 12s"),
-  rLab:"ICE",rVal:14,rUnit:"CM UNDER SKIS",rStatus:"THINNING",rPct:30,
-  rMarks:[{p:30,t:"14"},{p:52,t:"9",line:1},{p:78,t:"6",line:1}],
-  airTitle:"AIRFRAME · <b>R SKI BENT</b> · SKIS STILL AIRBORNE",
-  math:"Front <b>118 m</b> · houses <b>149 m</b> · margin <b>31 m</b><br><span class='g'>Float 74: front stays — 31 m short ✓</span> · <span class='r'>Fast 118: +75 m past houses</span>",
-  leaders:'<line x1="742" y1="292" x2="812" y2="352" stroke="#d7263d" stroke-width="3" stroke-dasharray="7 6"/><circle cx="812" cy="352" r="8" fill="none" stroke="#d7263d" stroke-width="3"/>',
-  markers:'<div class="marker red" style="left:742px;top:268px">Crack front → village</div><div class="marker" style="left:872px;top:492px;border-color:#0a4468">Melt pool · open water</div>',
-  speech:"“<b>Don't touch fast, boss</b> — cracks already run to my houses!”",
-  cause:"<b>Spread the weight</b> · GLASS LANDING ×8 if short",
-  dials:dial("STALL","74",-35)+dial("CTRL","◐",20)+dial("SKI","BENT",65)+dial("FLAP","10°",-10)+dial("FUEL","38",35)+dial("ICE","14",-55),
-  thr:"62%",wind:"240° 4 KT"});
+  thesis:"THE BRIDGE IS OUT. <b>LIFT THE CAR.</b>",sub:"Yard 37 (A) to the far rails (B) · no cable",hdg:"118°",
+  ident:"LIFT 815/1,296 · ML-9",
+  checks:'<li class="done"><span class="box">✓</span>Bridge out · span down</li><li class="done"><span class="box">✓</span>Poles on the roof</li><li class="todo"><span class="box">☐</span>B crew holds rails · 20 s</li><li class="bonus"><span class="box">★</span>Bonus: swing under 9°</li>',
+  progress:{lab:"SWING <b>23°</b> · STORM <b>30 S</b> · SIDE B <b>240 M</b>",pct:16,left:"A · YARD 37",right:"B · FAR RAILS"},
+  spd:74,spdStatus:"STALL +6",spdPct:58,
+  spdMarks:[{p:20,t:"92"},{p:58,t:"74",line:1},{p:72,t:"68",line:1}],
+  callTitle:"YOUR CALL",
+  opts:opt("c1","fast","1","WHOLE CAR · 18 t","<span class=n>12 s</span> across — sink <span class=n>−42 m</span>, swing <span class=n>23°</span>, coil <span class=n>186→248°C</span>, stall <span class=n>+6</span>")+opt("c2","float","2","LIFT CRATES · 6 t","Safe swing <span class=n>4°</span>, coil cool — but <span class=n>3 trips = 72 s</span>, storm closes the gap in <span class=n>30 s</span>"),
+  rLab:"LOAD",rVal:"18t",rUnit:"ON THE MAGNET",rStatus:"HEAVY",rPct:34,
+  rMarks:[{p:34,t:"18"},{p:62,t:"12",line:1},{p:86,t:"6",line:1}],
+  airTitle:"AIRFRAME · <b>COIL CRACKED</b>",
+  math:"<b>18 t</b> · sink <b>−42 m</b> · swing <b>23°</b> · stall <b>+6</b><br>Coil <b>186°C</b> · charge <b>38%</b> · storm <b>30 s</b> · crew <b>20 s</b>",
+  markers:'<div class="stormatmo" style="left:92px;top:198px;width:308px;height:422px"></div><svg class="pend" style="left:238px;top:196px" width="470" height="400" viewBox="0 0 470 400"><path d="M96 356 A330 330 0 0 1 392 330" fill="none" stroke="#fff3d6" stroke-width="3.5" stroke-dasharray="10 8" opacity=".85"/><g opacity=".4" transform="rotate(-13 120 352)"><rect x="52" y="318" width="136" height="62" rx="7" fill="none" stroke="#fff3d6" stroke-width="3.5" stroke-dasharray="7 6"/></g><g opacity=".3" transform="rotate(11 372 338)"><rect x="304" y="304" width="136" height="62" rx="7" fill="none" stroke="#ffd23e" stroke-width="3.5" stroke-dasharray="7 6"/></g><text x="70" y="306" font-size="17" font-weight="900" fill="#fff3d6" stroke="#173a63" stroke-width="3.5" paint-order="stroke">−23°</text><text x="392" y="292" font-size="17" font-weight="900" fill="#ffd23e" stroke="#173a63" stroke-width="3.5" paint-order="stroke">+23°</text></svg><div class="coilglow" style="left:452px;top:356px;width:64px;height:64px"></div><svg class="crewfig" style="left:986px;top:486px" width="49" height="88" viewBox="0 0 54 96"><g transform="translate(27,0) scale(1,1) translate(-27,0)"><circle cx="27" cy="13" r="8" fill="#f2c49b" stroke="#173a63" stroke-width="2.4"/><path d="M16 12 a11 9 0 0 1 22 0 Z" fill="#ffd23e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="22" width="20" height="34" rx="6" fill="#e86a1e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="36" width="20" height="6" fill="#ffe9a8"/><path d="M36 28 L50 8" stroke="#173a63" stroke-width="5" stroke-linecap="round"/><path d="M50 8 L50 -14" stroke="#3a2a26" stroke-width="3"/><path d="M50 -14 L34 -8 L50 -2 Z" fill="#39d6a0" stroke="#173a63" stroke-width="1.6"/><path d="M21 56 L17 92 M33 56 L38 92" stroke="#24466c" stroke-width="7" stroke-linecap="round"/></g></svg><svg class="crewfig" style="left:1044px;top:502px" width="43" height="76" viewBox="0 0 54 96"><g transform="translate(27,0) scale(-1,1) translate(-27,0)"><circle cx="27" cy="13" r="8" fill="#f2c49b" stroke="#173a63" stroke-width="2.4"/><path d="M16 12 a11 9 0 0 1 22 0 Z" fill="#ffd23e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="22" width="20" height="34" rx="6" fill="#e86a1e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="36" width="20" height="6" fill="#ffe9a8"/><path d="M36 28 L50 8" stroke="#173a63" stroke-width="5" stroke-linecap="round"/><path d="M50 8 L50 -14" stroke="#3a2a26" stroke-width="3"/><path d="M50 -14 L34 -8 L50 -2 Z" fill="#39d6a0" stroke="#173a63" stroke-width="1.6"/><path d="M21 56 L17 92 M33 56 L38 92" stroke="#24466c" stroke-width="7" stroke-linecap="round"/></g></svg><div class="presschip blue" style="left:214px;top:372px">STORM FRONT · <b>30 S</b></div><div class="presschip" style="left:648px;top:336px">COIL <b>186°C ↑</b></div><div class="presschip mint" style="left:1018px;top:612px">B CREW · <b>20 S</b> WINDOW</div><div class="marker route" style="left:392px;top:584px"><b>A</b> · lifts off Yard 37</div><div class="marker route mint" style="left:858px;top:430px"><b>B</b> · far rails · 240 m</div>',
+  speech:"“<b>Storm in thirty seconds, boss.</b> Whole car — or lose her.”",
+  cause:"<b>Counter-bank</b> · HEAVY LIFT ×8 — beat the storm, coil under 260°",
+  dials:dial("STALL","74",-35)+dial("CTRL","◐",28)+dial("COIL","CRACK",65)+dial("SWING","23°",62)+dial("FUEL","38",35)+dial("LOAD","18t",55),
+  thr:"88%",wind:"270° 9 KT"});
  return{scene,cam,pl};
 }
 function buildSkid(){
- const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd8ecf6,85,290);
- sky(scene,0x35679c,0xaedcf2,0xffe0b0);
- lights(scene,new THREE.Vector3(55,38,-60));
- snowGround(scene);mountains(scene,-145,300,0x527aa8,0xffffff);
- lake(scene,0,-28,74,60);
- villageBig(scene,34,-58);
- forest(scene,850,{x0:-112,x1:112,z0:-122,z1:26,keep:(x,z)=>(x/76)**2+((z+28)/62)**2<1.1||(x>14&&x<62&&z>-76&&z<-40)});
- const pl=plane();pl.position.set(-8,2.35,-14);pl.rotation.set(0,1.25,-.16);scene.add(pl);
- crackDirectional(scene,-6,-16,20,-46);
- meltPool(scene,16,-30,11,6.5);
- crackSeg(scene,-36,-6,-12,-12.5,.36);crackSeg(scene,-36,-10,-12,-15.5,.36);
- for(let i=0;i<60;i++){const s=new THREE.Mesh(new THREE.TetrahedronGeometry(.16+rnd()*.42),E(0xffffff,.6));
-  s.position.set(-14-rnd()*14,.4+rnd()*3.4,-14+(rnd()-.5)*7);s.rotation.set(rnd()*3,rnd()*3,rnd()*3);scene.add(s);}
- scene.add(keeper(24,-38,-.8,1.5));
- const cam=new THREE.PerspectiveCamera(44,W/H,.1,700);
- cam.position.set(-2,12.5,25);cam.lookAt(3,0,-30);
+ // FRAME 2 — THE PAYOFF AT B: low close-up from the far side. Wheels are
+ // coming down onto the Side B rails, magnet still on the roof, broken
+ // bridge and canyon behind. Different place, camera and moment from frame 1.
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe88a5a,110,380);
+ sky(scene,0x3a2a6e,0xe86a4a,0xffc46b);
+ lights(scene,new THREE.Vector3(-58,38,-72),0xffb066);
+ canyon(scene,-16.6,false);
+ const route=routeGeography(scene,0,-18,-.85,48,10);
+ trackLine(route,0,-22,64);         // B rails under the descending car
+ trackLine(route,0,80,64);          // A rails, far across the canyon
+ trackLine(route,16,-30,48);        // B siding
+ bridgeStub(route,10,24);           // B stub behind the car
+ bridgeStub(route,48,34);           // A stub across the gap
+ routeSign(route,"B · FAR RAILS","WHEELS DOWN HERE",13,-16,-.08,1.0,"#5ee0b8");
+ routeSign(route,"A · YARD 37","240 M BACK",-13,66,.15,.85);
+ const parkedB=railcar("6 t");parkedB.position.set(16,-1.72,-38);route.add(parkedB);
+ crateStack(route,20,-5.5,-8,5);
+ {const k=keeper(8,-6,-.7,1.7);k.position.y=-5.5;route.add(k);
+  const k2=keeper(11,-24,-.3,1.55);k2.position.y=-5.5;route.add(k2);
+  const k3=keeper(-9,-30,.5,1.45);k3.position.y=-5.5;route.add(k3);}
+ village(scene,52,-86,8,14);village(scene,-70,-72,6,11);
+ forest(scene,380,{x0:-125,x1:125,z0:-135,z1:-84,y:()=>-5.7,keep:(x,z)=>(x>28&&x<76&&z>-104&&z<-70)||(x<-48&&x>-92&&z>-92&&z<-60)});
+ // THE SUBJECT, CLOSE: descending onto B, swing caught at 9°
+ const pl=plane("ML-9");pl.scale.setScalar(1.85);
+ pl.position.set(0,12.9,-18);pl.rotation.set(.03,-.85,-.24);scene.add(pl);
+ magnetRig(pl,.157,"18 t");
+ const cam=new THREE.PerspectiveCamera(46,W/H,.1,800);
+ cam.position.set(43,17,29);cam.lookAt(-3,4,-22);
  hud.innerHTML=columns({
-  thesis:"SPREAD THE WEIGHT.<br><b>OUTRUN THE CRACKS.</b>",sub:"Skid turn · Velmara ice",hdg:"091°",
-  ident:"LANDING 814 OF 1,296 · SKID TURN GL-27",
-  checks:'<li class="done"><span class="box">✓</span>Mail aboard</li><li class="done"><span class="box">✓</span>Touched at 74 · in band</li><li class="todo"><span class="box">☐</span>Stop before the houses</li><li class="bonus"><span class="box">★</span>Bonus: under 80 ✓</li>',
-  progress:{lab:"CRACK RACE · FRONT <b>118 M</b> · HOUSES <b>149 M</b> · 79% · SLOWING",pct:79,left:"TOUCHDOWN",right:"VILLAGE"},
-  spd:74,spdStatus:"IN BAND",spdPct:68,
-  spdMarks:[{p:12,t:"118"},{p:52,t:"82",line:1},{p:68,t:"74",line:1},{p:88,t:"68"}],
-  callTitle:"YOUR CALL · HOLD THE SKID?",
-  opts:opt("c1","float sel","1","HOLD THE SKID","<span class=n>212 m</span> · cracks stop 31 m short")+opt("c2","fast","2","STRAIGHTEN UP","<span class=n>96 km/h</span> · cracks restart +38 m"),
-  rLab:"ICE",rVal:14,rUnit:"CM HELD",rStatus:"HOLDING",rPct:30,
-  rMarks:[{p:30,t:"14"},{p:52,t:"9",line:1},{p:78,t:"6",line:1}],
-  airTitle:"AIRFRAME · <b>R SKI BENT</b> · WEIGHT SPREAD",
-  math:"Skid <b>212 m</b> · spray <b>6 m</b> · front <b>118/149 m = 79%</b><br><span class='g'>Cracks stop 31 m short ✓</span> · ice held <b>14 cm</b>",
-  leaders:'<line x1="830" y1="330" x2="880" y2="390" stroke="#1d9e6c" stroke-width="3" stroke-dasharray="7 6"/><circle cx="880" cy="390" r="8" fill="none" stroke="#1d9e6c" stroke-width="3"/>',
-  markers:'<div class="marker mint" style="left:830px;top:302px">Cracks stop · 31 m short</div>',
-  speech:"“Sideways! <b>Spread her weight</b> — that's it!”",
-  payoff:"★ GLASS LANDING ×8 · CRACKS STOP 31 M SHORT",
-  dials:dial("STALL","68",-45)+dial("CTRL","◐",45)+dial("SKI","BENT",65)+dial("FLAP","20°",15)+dial("FUEL","37",30)+dial("ICE","14",-55),
-  thr:"18%",wind:"240° 4 KT"});
+  thesis:"SIDE B. <b>THE SWING STOPS.</b>",sub:"Wheels over the far rails · magnet still on",hdg:"118°",
+  ident:"LIFT 815/1,296 · ML-9",
+  checks:'<li class="done"><span class="box">✓</span>Crossed canyon · 1 trip</li><li class="done"><span class="box">✓</span>Swing held 9°</li><li class="todo"><span class="box">☐</span>Wheels on Side B rails</li><li class="bonus"><span class="box">★</span>Bonus: swing under 9° ✓</li>',
+  progress:{lab:"A → B · SWING <b>23° → 9°</b> · STORM <b>18 S</b>",pct:92,left:"A · YARD 37",right:"B · FAR RAILS"},
+  spd:71,spdStatus:"STALL +3",spdPct:65,
+  spdMarks:[{p:20,t:"92"},{p:65,t:"71",line:1},{p:76,t:"68",line:1}],
+  callTitle:"YOUR CALL · SET HER DOWN?",
+  opts:opt("c1","float sel","1","LOWER ONTO SIDE B","Swing <span class=n>9°</span> · coil <span class=n>248°C</span>, crew window <span class=n>8 s</span> — set her down now")+opt("c2","fast","2","HOLD FOR THE CREW","Hover stall <span class=n>+3</span> · coil past <span class=n>260°</span>, charge <span class=n>38→19%</span>, storm <span class=n>18 s</span>"),
+  rLab:"SWING",rVal:"9°",rUnit:"HELD",rStatus:"CAUGHT",rPct:62,
+  rMarks:[{p:26,t:"23"},{p:62,t:"9",line:1},{p:86,t:"4",line:1}],
+  airTitle:"AIRFRAME · <b>COIL CRACKED</b>",
+  math:"<b>18 t</b> · swing <b>9°</b> · sink <b>−42 m</b> recovered · coil <b>248°C</b><br>Storm <b>18 s</b> behind · crew ready ✓ · charge <b>19%</b>",
+  markers:'<div class="stormatmo" style="left:92px;top:198px;width:318px;height:428px"></div><svg class="pend" style="left:392px;top:210px" width="500" height="380" viewBox="0 0 500 380"><path d="M128 348 A320 320 0 0 1 378 348" fill="none" stroke="#b9f4dc" stroke-width="3.5" stroke-dasharray="10 8" opacity=".9"/><g opacity=".38" transform="rotate(-6 150 348)"><rect x="82" y="314" width="136" height="62" rx="7" fill="none" stroke="#b9f4dc" stroke-width="3.5" stroke-dasharray="7 6"/></g><g opacity=".38" transform="rotate(6 356 348)"><rect x="288" y="314" width="136" height="62" rx="7" fill="none" stroke="#b9f4dc" stroke-width="3.5" stroke-dasharray="7 6"/></g><text x="104" y="302" font-size="17" font-weight="900" fill="#b9f4dc" stroke="#173a63" stroke-width="3.5" paint-order="stroke">−9°</text><text x="368" y="302" font-size="17" font-weight="900" fill="#b9f4dc" stroke="#173a63" stroke-width="3.5" paint-order="stroke">+9°</text></svg><div class="coilglow" style="left:612px;top:330px;width:70px;height:70px"></div><svg class="crewfig" style="left:902px;top:512px" width="56" height="100" viewBox="0 0 54 96"><g transform="translate(27,0) scale(1,1) translate(-27,0)"><circle cx="27" cy="13" r="8" fill="#f2c49b" stroke="#173a63" stroke-width="2.4"/><path d="M16 12 a11 9 0 0 1 22 0 Z" fill="#ffd23e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="22" width="20" height="34" rx="6" fill="#e86a1e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="36" width="20" height="6" fill="#ffe9a8"/><path d="M36 28 L50 8" stroke="#173a63" stroke-width="5" stroke-linecap="round"/><path d="M50 8 L50 -14" stroke="#3a2a26" stroke-width="3"/><path d="M50 -14 L34 -8 L50 -2 Z" fill="#39d6a0" stroke="#173a63" stroke-width="1.6"/><path d="M21 56 L17 92 M33 56 L38 92" stroke="#24466c" stroke-width="7" stroke-linecap="round"/></g></svg><svg class="crewfig" style="left:974px;top:530px" width="48" height="86" viewBox="0 0 54 96"><g transform="translate(27,0) scale(-1,1) translate(-27,0)"><circle cx="27" cy="13" r="8" fill="#f2c49b" stroke="#173a63" stroke-width="2.4"/><path d="M16 12 a11 9 0 0 1 22 0 Z" fill="#ffd23e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="22" width="20" height="34" rx="6" fill="#e86a1e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="36" width="20" height="6" fill="#ffe9a8"/><path d="M36 28 L50 8" stroke="#173a63" stroke-width="5" stroke-linecap="round"/><path d="M50 8 L50 -14" stroke="#3a2a26" stroke-width="3"/><path d="M50 -14 L34 -8 L50 -2 Z" fill="#39d6a0" stroke="#173a63" stroke-width="1.6"/><path d="M21 56 L17 92 M33 56 L38 92" stroke="#24466c" stroke-width="7" stroke-linecap="round"/></g></svg><svg class="crewfig" style="left:300px;top:528px" width="51" height="91" viewBox="0 0 54 96"><g transform="translate(27,0) scale(1,1) translate(-27,0)"><circle cx="27" cy="13" r="8" fill="#f2c49b" stroke="#173a63" stroke-width="2.4"/><path d="M16 12 a11 9 0 0 1 22 0 Z" fill="#ffd23e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="22" width="20" height="34" rx="6" fill="#e86a1e" stroke="#173a63" stroke-width="2.4"/><rect x="17" y="36" width="20" height="6" fill="#ffe9a8"/><path d="M36 28 L50 8" stroke="#173a63" stroke-width="5" stroke-linecap="round"/><path d="M50 8 L50 -14" stroke="#3a2a26" stroke-width="3"/><path d="M50 -14 L34 -8 L50 -2 Z" fill="#39d6a0" stroke="#173a63" stroke-width="1.6"/><path d="M21 56 L17 92 M33 56 L38 92" stroke="#24466c" stroke-width="7" stroke-linecap="round"/></g></svg><div class="presschip blue" style="left:214px;top:372px">STORM · <b>18 S</b> BEHIND</div><div class="presschip" style="left:806px;top:300px">COIL <b>248°C</b> · LIMIT 260°</div><div class="presschip mint" style="left:1052px;top:592px">CREW READY · <b>8 S</b> LEFT</div><div class="marker route mint" style="left:728px;top:580px"><b>B</b> · wheels on the far rails</div><div class="marker route red" style="left:356px;top:468px">Broken bridge behind</div>',
+  speech:"“<b>Coil's glowing, boss!</b> Eight seconds — wheels down!”",
+  payoff:"★ HEAVY LIFT ×8 · 18 T · SWING 9° · SIDE B",
+  dials:dial("STALL","71",-28)+dial("CTRL","◐",48)+dial("COIL","CRACK",65)+dial("SWING","9°",-5)+dial("FUEL","36",28)+dial("LOAD","18t",55),
+  thr:"92%",wind:"270° 9 KT"});
  return{scene,cam,pl};
 }
 
 function stationBoard(){
- const jobs=[["✉","MAIL"],["✚","DOCTOR"],["◎","SURVEY"],["⚓","RESCUE"],["≋","WIRE"],["⛴","FERRY"]];
- const rows=["HARD FROST","CLEAR MORNING","CROSSWIND","LOW CLOUD","THAW WIND","RAIN ON ICE","LAST LIGHT","NIGHT LAMPS"];
- let grid=`<div class="ghead"><div class="cap">every lake flown<br>home by the test pilot</div>${jobs.map(j=>`<div class="job"><i>${j[0]}</i>${j[1]}</div>`).join("")}</div>`;
+ const jobs=[["🧲","HEAVY"],["▦","CRATES"],["⚙","ENGINE"],["✚","RESCUE"],["≋","WIRE"],["⛴","FERRY"]];
+ const rows=["DAWN CALM","CLEAR MORNING","CROSSWIND","DUST DEVILS","STORM EDGE","HEAT SHIMMER","LAST LIGHT","NIGHT LAMPS"];
+ let grid=`<div class="ghead"><div class="cap">every yard flown<br>home by the test pilot</div>${jobs.map(j=>`<div class="job"><i>${j[0]}</i>${j[1]}</div>`).join("")}</div>`;
  rows.forEach((r,ri)=>{grid+=`<div class="grow"><div class="rlab">${r}</div>`;
   for(let c=0;c<6;c++){const n=ri*6+c+1,sel=n===37,lock=n>37;
    const dots=[0,1,2].map(d=>`<span class="${!lock&&d<(n%3)+1?"on":""}">●</span>`).join("");
    grid+=`<div class="cell${sel?" sel":lock?" lock":""}"><div class="cn">${n}</div><div class="dots">${dots}</div></div>`;}
   grid+=`</div>`;});
- const map=`<svg viewBox="0 0 488 392">
-  <defs><linearGradient id="terr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a8cf8a"/><stop offset="55%" stop-color="#7fb069"/><stop offset="100%" stop-color="#5d8f57"/></linearGradient>
-  <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dff2fa"/><stop offset="60%" stop-color="#aedcf2"/><stop offset="100%" stop-color="#7fb8d8"/></linearGradient></defs>
+const map=`<svg viewBox="0 0 488 392">
+  <defs><linearGradient id="terr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e09a4a"/><stop offset="55%" stop-color="#c65a32"/><stop offset="100%" stop-color="#a84a2e"/></linearGradient></defs>
   <rect width="488" height="392" fill="url(#terr)"/>
-  ${Array.from({length:70},(_,i)=>{const x=(i*67)%488,y=(i*41)%392;return `<path d="M${x} ${y} l7 -14 l7 14 Z" fill="#2e6b46" opacity=".55"/>`;}).join("")}
-  <path d="M150 30 Q260 8 330 62 Q405 118 388 205 Q372 300 285 345 Q190 388 118 330 Q52 278 66 185 Q78 82 150 30Z" fill="url(#ice)" stroke="#eaf7fd" stroke-width="5"/>
-  <path d="M120 120 L210 170 L300 150 M210 170 L250 260 M300 150 L330 230" stroke="#ffffff" stroke-width="3" fill="none" opacity=".8"/>
-  <path d="M150 320 Q90 250 105 150 Q115 60 210 38 Q330 18 392 105 Q440 190 400 285 Q370 350 285 358" fill="none" stroke="#173a63" stroke-width="4" stroke-dasharray="10 8"/>
-  ${[["KETTLE",150,322,"#1d9e6c","18"],["SORREL",105,150,"#1d9e6c","14"],["VELMARA",212,40,"#ffd23e","11"],["THINLOCK",394,108,"#d7263d","9"],["GLOAM",402,288,"#7a8798","8"],["LAST ICE",288,358,"#7a8798","6"]]
-   .map(n=>`<circle cx="${n[1]}" cy="${n[2]}" r="17" fill="${n[3]}" stroke="#173a63" stroke-width="3"/><text x="${n[1]}" y="${n[2]+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${n[4]}</text><text x="${n[1]}" y="${n[2]-24}" text-anchor="middle" font-size="15" font-weight="900" fill="#173a63" stroke="#fff8e8" stroke-width="3" paint-order="stroke">${n[0]}</text>`).join("")}
-  ${[[300,205,"1h"],[330,245,"2h"],[352,282,"3h"]].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="14" fill="#d7263d" stroke="#fff" stroke-width="3"/><text x="${d[0]}" y="${d[1]+5}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${d[2]}</text>`).join("")}
-  <g transform="translate(424,86)"><rect x="-7" y="-5" width="14" height="11" fill="#fff6e6" stroke="#173a63" stroke-width="1.6"/><path d="M-9 -5 L0 -13 L9 -5Z" fill="#d7263d" stroke="#173a63" stroke-width="1.6"/></g><g transform="translate(442,104)"><rect x="-7" y="-5" width="14" height="11" fill="#fff6e6" stroke="#173a63" stroke-width="1.6"/><path d="M-9 -5 L0 -13 L9 -5Z" fill="#d7263d" stroke="#173a63" stroke-width="1.6"/></g><g transform="translate(418,122)"><rect x="-7" y="-5" width="14" height="11" fill="#fff6e6" stroke="#173a63" stroke-width="1.6"/><path d="M-9 -5 L0 -13 L9 -5Z" fill="#d7263d" stroke="#173a63" stroke-width="1.6"/></g><g transform="translate(238,20)"><rect x="-7" y="-5" width="14" height="11" fill="#fff6e6" stroke="#173a63" stroke-width="1.6"/><path d="M-9 -5 L0 -13 L9 -5Z" fill="#d7263d" stroke="#173a63" stroke-width="1.6"/></g><g transform="translate(258,30)"><rect x="-7" y="-5" width="14" height="11" fill="#fff6e6" stroke="#173a63" stroke-width="1.6"/><path d="M-9 -5 L0 -13 L9 -5Z" fill="#d7263d" stroke="#173a63" stroke-width="1.6"/></g><path d="M150 250 L225 215 L310 240 M225 215 L205 300" stroke="#ffffff" stroke-width="2.5" fill="none" opacity=".7"/><g font-size="14" font-weight="900" fill="#173a63"><text x="238" y="205" text-anchor="middle" stroke="#fff8e8" stroke-width="3" paint-order="stroke">MELT POOL</text>
-  <text x="238" y="224" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="600" stroke="#fff8e8" stroke-width="3" paint-order="stroke">open water growing</text></g>
+  ${Array.from({length:54},(_,i)=>{const x=(i*67)%488,y=(i*41)%392;return Math.abs(x-244)<52?"":`<path d="M${x} ${y} l7 -14 l7 14 Z" fill="#5d7a34" opacity=".6"/>`;}).join("")}
+  <!-- canyon band between A and B, river at the bottom -->
+  <path d="M206 -8 L282 -8 L262 400 L186 400Z" fill="#74331f"/>
+  <path d="M228 -8 L254 -8 L238 400 L212 400Z" fill="#1d9e9e"/>
+  <path d="M240 -8 L246 -8 L232 400 L226 400Z" fill="#ffd9a0" opacity=".55"/>
+  <path d="M206 -8 L222 -8 L204 400 L186 400Z" fill="#e88a4a" opacity=".8"/>
+  <path d="M262 -8 L282 -8 L262 400 L244 400Z" fill="#8c3a28" opacity=".85"/>
+  <!-- fallen span in the river -->
+  <g transform="rotate(24 244 286)" stroke="#5e1e1e" stroke-width="5"><line x1="218" y1="262" x2="270" y2="262"/><line x1="218" y1="310" x2="270" y2="310"/><line x1="218" y1="262" x2="270" y2="310"/><line x1="218" y1="310" x2="270" y2="262"/></g>
+  <!-- one straight rail line A -> broken bridge -> B -->
+  <g stroke="#3a2a26" stroke-width="9"><line x1="-6" y1="208" x2="196" y2="208"/><line x1="292" y1="208" x2="494" y2="208"/></g>
+  <g stroke="#e8eef4" stroke-width="2.6"><line x1="-6" y1="203" x2="196" y2="203"/><line x1="-6" y1="213" x2="196" y2="213"/><line x1="292" y1="203" x2="494" y2="203"/><line x1="292" y1="213" x2="494" y2="213"/></g>
+  <!-- bridge stubs reaching into the gap, torn ends facing each other -->
+  <g stroke="#8c2e2e" stroke-width="7"><line x1="178" y1="188" x2="224" y2="188"/><line x1="178" y1="228" x2="224" y2="228"/><line x1="264" y1="188" x2="310" y2="188"/><line x1="264" y1="228" x2="310" y2="228"/></g>
+  <g stroke="#5e1e1e" stroke-width="3"><line x1="184" y1="188" x2="206" y2="228"/><line x1="206" y1="188" x2="224" y2="220"/><line x1="282" y1="188" x2="304" y2="228"/><line x1="264" y1="196" x2="282" y2="228"/></g>
+  <circle cx="226" cy="188" r="6" fill="#ff3b30" stroke="#fff" stroke-width="2.5"/><circle cx="262" cy="228" r="6" fill="#ff3b30" stroke="#fff" stroke-width="2.5"/>
+  <!-- flight route over the missing span -->
+  <path d="M96 196 Q244 62 392 196" fill="none" stroke="#173a63" stroke-width="4.5" stroke-dasharray="11 8"/>
+  <path d="M96 96 Q60 150 84 318" fill="none" stroke="#173a63" stroke-width="3.5" stroke-dasharray="8 8" opacity=".65"/>
+  ${[["YARD 24",96,96,"#1d9e6c","12t"],["A · YARD 37",96,208,"#ffd23e","18t"],["B · FAR RAILS",392,208,"#1d9e6c","18t"],["YARD 12",84,322,"#1d9e6c","6t"],["NEXT",420,322,"#7a8798","24t"]]
+   .map(n=>`<circle cx="${n[1]}" cy="${n[2]}" r="20" fill="${n[3]}" stroke="#173a63" stroke-width="3"/><text x="${n[1]}" y="${n[2]+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${n[4]}</text><text x="${n[1]}" y="${n[2]-29}" text-anchor="middle" font-size="15.5" font-weight="900" fill="#173a63" stroke="#fff8e8" stroke-width="3.5" paint-order="stroke">${n[0]}</text>`).join("")}
+  ${[[330,300,"1 trip"],[368,334,"2 trips"],[402,362,"STORM"]].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="17" fill="#4a4468" stroke="#fff" stroke-width="3"/><text x="${d[0]}" y="${d[1]+4}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">${d[2]}</text>`).join("")}
+  <g font-weight="900" fill="#173a63">
+   <text x="244" y="118" text-anchor="middle" font-size="17" stroke="#fff8e8" stroke-width="4" paint-order="stroke">BRIDGE OUT</text>
+   <text x="244" y="140" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="600" font-size="14.5" stroke="#fff8e8" stroke-width="3.5" paint-order="stroke">span down in the river</text>
+   <text x="96" y="252" text-anchor="middle" font-size="13.5" stroke="#fff8e8" stroke-width="3.5" paint-order="stroke">SIDE A</text>
+   <text x="392" y="252" text-anchor="middle" font-size="13.5" stroke="#fff8e8" stroke-width="3.5" paint-order="stroke">SIDE B</text>
+  </g>
  </svg>`;
- const part=(name,note,pct,bad,mend)=>`<div><div class="part">${name}<small class="${bad?"":"fine"}">${note}</small></div><div class="bar"><i class="${bad?"bad":""}" style="width:${pct}%"></i></div></div><div class="mend${mend?"":" sound"}">${mend||"sound"}</div>`;
+  const part=(name,note,pct,bad,mend)=>`<div><div class="part">${name}<small class="${bad?"":"fine"}">${note}</small></div><div class="bar"><i class="${bad?"bad":""}" style="width:${pct}%"></i></div></div><div class="mend${mend?"":" sound"}">${mend||"sound"}</div>`;
  return `<div class="station">
-  <div class="topbar"><div class="ttl">GLASS<b>LAKE</b></div><div class="sub">ICE BOARD</div>
-   <div class="tab on">VELMARA LINE</div><div class="tab">THINLOCK LINE</div><div class="tab">LAST ICE LINE</div>
-   <div class="totals"><b>36</b> of 48 lakes <b>88</b> of 432 medals <b>186</b> credits</div></div>
+  <div class="topbar"><div class="ttl">MAGNET<b>LIFT</b></div><div class="sub">YARD BOARD</div>
+   <div class="tab on">CANYON LINE</div><div class="tab">DUST LINE</div><div class="tab">STORM LINE</div>
+   <div class="totals"><b>36</b> of 48 yards <b>88</b> of 432 medals <b>186</b> credits</div></div>
   <div class="body">
    <div class="colb">
-    <div class="cream map">${map}<div class="mapnote"><b>THE ICE NEVER WAITS.</b> Red discs: where the thaw pool reaches 1, 2 and 3 hours after take-off. Numbers are ice, in centimetres.</div></div>
+    <div class="cream map">${map}<div class="mapnote"><b>BRIDGE OUT.</b> Whole 12 s · crates 72 s · storm 30 s.</div></div>
     <div class="cream detail"><div class="dmain">
-     <span class="dnum">LANDING 815</span><h2>SKI-MAIL TO THINLOCK</h2>
-     <p>Mail sacks wait by the village jetty. Touch under 80 km/h, skid sideways, and stop before the houses.</p>
+     <span class="dnum">LIFT 815</span><h2>HEAVY CAR ACROSS THE GAP</h2>
+     <p>The bridge span is down and the storm front is coming. Lift the 18 t car whole in 12 s — sink, swing and a glowing coil — or crate her in 72 s and lose the gap. Mara Voss, flag up.</p>
      <div class="dgrid">
-      <div><b>ICE</b>9 cm · thin, pool open</div><div><b>PAR</b>4:25</div>
-      <div><b>PAYS</b>30 credits and more for flying well</div><div><b>FIRST CRACK</b>front at 118 m</div>
-      <div><b>BEST</b>cracks 31 m short</div><div><b>KEEPER</b>Old Piet, flag up</div>
+      <div><b>CAR</b>18 t · swing 23°→9°</div><div><b>STORM</b>closes gap in 30 s</div>
+      <div><b>SINK</b>−42 m · stall +6→+3</div><div><b>COIL</b>186→248°C · max 260°</div>
+      <div><b>CREW</b>B window 20 s</div><div><b>ROUTE</b>A→B · 240 m · 12 s</div>
      </div></div>
      <div class="fly"><div class="f1">FLY</div><div class="f2">ENTER</div></div>
     </div>
@@ -1255,16 +1899,16 @@ function stationBoard(){
    <div class="colb">
     <div class="cream grid">${grid}</div>
     <div class="counts">
-     <div class="count"><b>48</b><span>LAKES</span></div>
+     <div class="count"><b>48</b><span>YARDS</span></div>
      <div class="count"><b>3</b><span>LINES</span></div>
      <div class="count"><b>6</b><span>JOBS</span></div>
-     <div class="count"><b>6</b><span>THAWS</span></div>
+     <div class="count"><b>6</b><span>STORMS</span></div>
     </div>
-    <div class="cream season"><div class="slab">SEASON · THAW DAY <b>12 OF 18</b> · ICE 11 CM AND FALLING</div>
-     <div class="track"></div><div class="ends"><span>HARD FROST</span><span>THAW AT NOON</span><span>OPEN WATER</span></div></div>
+    <div class="cream season"><div class="slab">SEASON · STORM DAY <b>12/18</b> · FRONT CLOSES THE GAP IN <b>30 S</b></div>
+     <div class="track"></div><div class="ends"><span>DAWN CALM</span><span>STORM EDGE</span><span>STORM LANDFALL</span></div></div>
    </div>
    <div class="cream shop">
-    <h3>WORKSHOP<span>ON THE ICE · GL-27</span></h3>
+    <h3>WORKSHOP<span>YARD 37 · ML-9</span></h3>
     <div style="display:grid;grid-template-columns:118px 1fr;gap:12px;margin-top:6px">
      <div><svg width="104" height="178" viewBox="0 0 104 196" style="display:block;margin:2px auto">
 <ellipse cx="52" cy="98" rx="13" ry="72" fill="#fff6e6" stroke="#173a63" stroke-width="3"/>
@@ -1272,30 +1916,30 @@ function stationBoard(){
 <rect x="4" y="62" width="18" height="15" rx="7" fill="#d7263d"/><rect x="82" y="62" width="18" height="15" rx="7" fill="#d7263d"/>
 <rect x="24" y="158" width="56" height="11" rx="5" fill="#fff6e6" stroke="#173a63" stroke-width="3"/>
 <circle cx="52" cy="52" r="9" fill="#1d4e6e" stroke="#9fd8f2" stroke-width="2"/>
-<text x="52" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#173a63">GL-27</text>
+<text x="52" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#173a63">ML-9</text>
 <rect x="34" y="34" width="7" height="118" rx="3.5" fill="#39d6c0" stroke="#08182c" stroke-width="2"/>
 <g transform="rotate(9 66 96)"><rect x="63" y="34" width="7" height="118" rx="3.5" fill="#ff5a4e" stroke="#08182c" stroke-width="2"/></g>
-<text x="14" y="26" font-size="11" font-weight="900" fill="#0d7a68">SKI OK</text>
-<text x="58" y="26" font-size="11" font-weight="900" fill="#c22434">R BENT</text></svg></div>
+<text x="8" y="26" font-size="11" font-weight="900" fill="#0d7a68">POLE OK</text>
+<text x="56" y="26" font-size="11" font-weight="900" fill="#c22434">COIL ✕</text></svg></div>
      <div style="display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center">
       ${part("ENGINE","power −6%, fuel +7%",62,true,"MEND 10")}
       ${part("LEFT WING","sound",96,false,"")}
       ${part("RIGHT WING","sound",94,false,"")}
       ${part("TAIL","sound",98,false,"")}
-      ${part("R SKI","bent · digs, cracks +44 m",34,true,"MEND 15")}
-      ${part("L SKI","sound",92,false,"")}
+      ${part("COIL","cracked · sparks, swing +6°",34,true,"REWIND 15")}
+      ${part("MAGNET","poles true, bite strong",92,false,"")}
      </div>
     </div>
-    <div class="res"><span>ICE</span><div class="bar"><i class="bad" style="width:38%"></i></div><div class="mend">11 CM</div></div>
+    <div class="res"><span>CHARGE</span><div class="bar"><i class="bad" style="width:38%"></i></div><div class="mend">38%</div></div>
     <div class="res"><span>FUEL</span><div class="bar"><i style="width:64%"></i></div><div class="mend">FILL 11</div></div>
     <h4>FIT ONE OF THREE<span>9 of 24 refits</span></h4>
-    <div class="fit sel"><div><div class="fk">SKIS</div><div class="ft">SPREADER SKIS</div><div class="fb">cracks −40%, +18 kg</div></div><div class="price">45</div></div>
-    <div class="fit"><div><div class="fk">HULL</div><div class="ft">PATCHED HULL</div><div class="fb">sinks 3 cm deeper, +26 kg</div></div><div class="price">30</div></div>
-    <div class="fit"><div><div class="fk">ENGINE</div><div class="ft">WIDE PROPELLER</div><div class="fb">pull +10%, top speed −3 km/h</div></div><div class="price">50</div></div>
-    <div class="planes"><div>GL-27 SKI-MAIL</div><div class="lock">FLOATPLANE 220</div></div>
+    <div class="fit sel"><div><div class="fk">COIL</div><div class="ft">REWOUND COIL</div><div class="fb">swing −40%, +18 kg</div></div><div class="price">45</div></div>
+    <div class="fit"><div><div class="fk">BATTERY</div><div class="ft">BIG BATTERY</div><div class="fb">charge +60%, sink −8 m more</div></div><div class="price">30</div></div>
+    <div class="fit"><div><div class="fk">WING</div><div class="ft">WIDE WING</div><div class="fb">stall margin +9 km/h, top speed −3</div></div><div class="price">50</div></div>
+    <div class="planes"><div>ML-9 MAGNET PLANE</div><div class="lock">TWIN-MAGNET 220</div></div>
    </div>
   </div>
-  <div class="hint"><b>Arrow keys</b> choose a lake · <b>ENTER</b> flies it · bent ski digs in — fix her or fly her</div>
+  <div class="hint"><b>Arrow keys</b> choose a yard · <b>ENTER</b> flies it · cracked coil sparks — rewind her or fly her</div>
  </div>`;
 }
 
@@ -1313,78 +1957,78 @@ function consequenceBoard(){
   </defs>
   <rect x="4" y="4" width="752" height="156" fill="#0d2138" rx="10"/>
   <rect x="4" y="4" width="752" height="156" fill="none" stroke="#b98d4f" stroke-width="2"/>
-  <line x1="56" y1="92.0" x2="740" y2="92.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="96.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">0</text><line x1="56" y1="72.0" x2="740" y2="72.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="76.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">50</text><line x1="56" y1="52.0" x2="740" y2="52.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="56.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">100</text><line x1="56" y1="32.0" x2="740" y2="32.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="36.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">150</text><line x1="56" y1="156.0" x2="740" y2="156.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="160.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">0</text><line x1="56" y1="140.0" x2="740" y2="140.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="144.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">40</text><line x1="56" y1="124.0" x2="740" y2="124.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="128.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">80</text><line x1="56" y1="108.0" x2="740" y2="108.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="112.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">120</text><line x1="56" y1="10" x2="56" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="56" y1="6" x2="56" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="142" y1="10" x2="142" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="142" y1="6" x2="142" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="227" y1="10" x2="227" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="227" y1="6" x2="227" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="312" y1="10" x2="312" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="312" y1="6" x2="312" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="398" y1="10" x2="398" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="398" y1="6" x2="398" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="484" y1="10" x2="484" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="484" y1="6" x2="484" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="569" y1="10" x2="569" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="569" y1="6" x2="569" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="654" y1="10" x2="654" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="654" y1="6" x2="654" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="740" y1="10" x2="740" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="740" y1="6" x2="740" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="56" y1="6" x2="56" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="77" y1="6" x2="77" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="99" y1="6" x2="99" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="120" y1="6" x2="120" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="142" y1="6" x2="142" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="163" y1="6" x2="163" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="184" y1="6" x2="184" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="206" y1="6" x2="206" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="227" y1="6" x2="227" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="248" y1="6" x2="248" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="270" y1="6" x2="270" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="291" y1="6" x2="291" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="312" y1="6" x2="312" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="334" y1="6" x2="334" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="355" y1="6" x2="355" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="377" y1="6" x2="377" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="398" y1="6" x2="398" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="419" y1="6" x2="419" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="441" y1="6" x2="441" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="462" y1="6" x2="462" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="484" y1="6" x2="484" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="505" y1="6" x2="505" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="526" y1="6" x2="526" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="548" y1="6" x2="548" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="569" y1="6" x2="569" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="590" y1="6" x2="590" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="612" y1="6" x2="612" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="633" y1="6" x2="633" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="654" y1="6" x2="654" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="676" y1="6" x2="676" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="697" y1="6" x2="697" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="719" y1="6" x2="719" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="740" y1="6" x2="740" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="56" y1="10" x2="56" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/><line x1="466" y1="10" x2="466" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/><line x1="740" y1="10" x2="740" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/>
+  <line x1="56" y1="92.0" x2="740" y2="92.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="96.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">0</text><line x1="56" y1="72.0" x2="740" y2="72.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="76.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">8°</text><line x1="56" y1="52.0" x2="740" y2="52.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="56.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">16°</text><line x1="56" y1="32.0" x2="740" y2="32.0" stroke="#24466c" stroke-width="1.3"/><text x="49" y="36.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">23°</text><line x1="56" y1="156.0" x2="740" y2="156.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="160.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">0</text><line x1="56" y1="140.0" x2="740" y2="140.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="144.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">14</text><line x1="56" y1="124.0" x2="740" y2="124.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="128.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">28</text><line x1="56" y1="108.0" x2="740" y2="108.0" stroke="#1e3c5e" stroke-width="1.1"/><text x="49" y="112.0" text-anchor="end" fill="#8fb8d8" font-size="11.5" font-weight="800">42</text><line x1="56" y1="10" x2="56" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="56" y1="6" x2="56" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="142" y1="10" x2="142" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="142" y1="6" x2="142" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="227" y1="10" x2="227" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="227" y1="6" x2="227" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="312" y1="10" x2="312" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="312" y1="6" x2="312" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="398" y1="10" x2="398" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="398" y1="6" x2="398" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="484" y1="10" x2="484" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="484" y1="6" x2="484" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="569" y1="10" x2="569" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="569" y1="6" x2="569" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="654" y1="10" x2="654" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="654" y1="6" x2="654" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="740" y1="10" x2="740" y2="156" stroke="#17304e" stroke-width="1.2"/><line x1="740" y1="6" x2="740" y2="12" stroke="#e8bd62" stroke-width="2.4"/><line x1="56" y1="6" x2="56" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="77" y1="6" x2="77" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="99" y1="6" x2="99" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="120" y1="6" x2="120" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="142" y1="6" x2="142" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="163" y1="6" x2="163" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="184" y1="6" x2="184" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="206" y1="6" x2="206" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="227" y1="6" x2="227" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="248" y1="6" x2="248" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="270" y1="6" x2="270" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="291" y1="6" x2="291" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="312" y1="6" x2="312" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="334" y1="6" x2="334" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="355" y1="6" x2="355" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="377" y1="6" x2="377" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="398" y1="6" x2="398" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="419" y1="6" x2="419" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="441" y1="6" x2="441" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="462" y1="6" x2="462" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="484" y1="6" x2="484" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="505" y1="6" x2="505" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="526" y1="6" x2="526" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="548" y1="6" x2="548" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="569" y1="6" x2="569" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="590" y1="6" x2="590" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="612" y1="6" x2="612" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="633" y1="6" x2="633" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="654" y1="6" x2="654" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="676" y1="6" x2="676" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="697" y1="6" x2="697" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="719" y1="6" x2="719" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="740" y1="6" x2="740" y2="9.5" stroke="#5a7a9c" stroke-width="1.4"/><line x1="56" y1="10" x2="56" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/><line x1="466" y1="10" x2="466" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/><line x1="740" y1="10" x2="740" y2="156" stroke="#3d6488" stroke-width="1.8" stroke-dasharray="3 5"/>
   <line x1="56" y1="32.4" x2="740" y2="32.4" stroke="#ff7a6e" stroke-width="3" stroke-dasharray="10 7"/>
   <path d="M56.0,91.2 C64.0,89.6 85.6,84.8 103.9,81.6 C122.1,78.4 141.5,74.9 165.4,72.0 C189.4,69.1 217.9,66.5 247.5,64.0 C277.2,61.5 311.4,59.1 343.3,57.2 C375.2,55.3 407.1,53.8 439.0,52.4 C471.0,51.0 502.9,49.8 534.8,48.8 C566.7,47.8 604.3,47.0 630.6,46.4 C656.8,45.8 673.9,45.7 692.1,45.4 C710.4,45.1 732.0,44.9 740.0,44.8 L740,92 L56,92 Z" fill="url(#cfill)"/>
   <path d="M56.0,91.2 C64.0,89.6 85.6,84.8 103.9,81.6 C122.1,78.4 141.5,74.9 165.4,72.0 C189.4,69.1 217.9,66.5 247.5,64.0 C277.2,61.5 311.4,59.1 343.3,57.2 C375.2,55.3 407.1,53.8 439.0,52.4 C471.0,51.0 502.9,49.8 534.8,48.8 C566.7,47.8 604.3,47.0 630.6,46.4 C656.8,45.8 673.9,45.7 692.1,45.4 C710.4,45.1 732.0,44.9 740.0,44.8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
   <path d="M56.0,108.8 C65.1,109.1 90.2,109.9 110.7,110.8 C131.2,111.7 154.0,112.9 179.1,114.0 C204.2,115.1 233.8,116.4 261.2,117.6 C288.6,118.8 318.2,120.1 343.3,121.2 C368.4,122.3 391.2,123.5 411.7,124.4 C432.2,125.3 445.9,125.2 466.4,126.4 C486.9,127.6 512.0,129.7 534.8,131.6 C557.6,133.5 582.7,135.7 603.2,137.6 C623.7,139.5 640.8,141.2 657.9,143.2 C675.0,145.2 692.1,147.5 705.8,149.6 C719.5,151.7 734.3,154.9 740.0,156.0 L740,156 L56,156 Z" fill="url(#sfill)"/>
   <line x1="56" y1="124.0" x2="740" y2="124.0" stroke="#2ee6a8" stroke-width="2.4" stroke-dasharray="7 6"/>
   <path d="M56.0,108.8 C65.1,109.1 90.2,109.9 110.7,110.8 C131.2,111.7 154.0,112.9 179.1,114.0 C204.2,115.1 233.8,116.4 261.2,117.6 C288.6,118.8 318.2,120.1 343.3,121.2 C368.4,122.3 391.2,123.5 411.7,124.4 C432.2,125.3 445.9,125.2 466.4,126.4 C486.9,127.6 512.0,129.7 534.8,131.6 C557.6,133.5 582.7,135.7 603.2,137.6 C623.7,139.5 640.8,141.2 657.9,143.2 C675.0,145.2 692.1,147.5 705.8,149.6 C719.5,151.7 734.3,154.9 740.0,156.0" fill="none" stroke="#ffd23e" stroke-width="5" stroke-linecap="round"/>
-  <text x="62" y="21" fill="#ffffff" font-size="14.5" font-weight="900" letter-spacing="1">CRACK FRONT · M</text>
-  <text x="734" y="21" text-anchor="end" fill="#ff9d94" font-size="14.5" font-weight="900">31 M SHORT OF HOUSES · 149 M</text>
-  <text x="152" y="103" fill="#ffd23e" font-size="14.5" font-weight="900" letter-spacing="1">SPEED · KM/H</text>
-  <text x="548" y="119.0" fill="#2ee6a8" font-size="13" font-weight="900">GLASS LINE · UNDER 80</text>
+  <text x="62" y="21" fill="#ffffff" font-size="14.5" font-weight="900" letter-spacing="1">SWING · DEG</text>
+  <text x="734" y="21" text-anchor="end" fill="#ff9d94" font-size="14.5" font-weight="900">HELD 9° · LIMIT 23°</text>
+  <text x="152" y="103" fill="#ffd23e" font-size="14.5" font-weight="900" letter-spacing="1">SINK · M</text>
+  <text x="548" y="119.0" fill="#2ee6a8" font-size="13" font-weight="900">RECOVERED · BACK TO 0</text>
   <g font-size="12.5" font-weight="900">
    <rect x="118" y="52" width="104" height="20" rx="5" fill="#173a63" stroke="#57b6e6" stroke-width="1.8"/>
-   <text x="170" y="66" text-anchor="middle" fill="#cfeaff">FIRST CRACK</text>
+   <text x="170" y="66" text-anchor="middle" fill="#cfeaff">A · LIFT-OFF</text>
    <rect x="300" y="34" width="196" height="20" rx="5" fill="#173a63" stroke="#57b6e6" stroke-width="1.8"/>
-   <text x="398" y="48" text-anchor="middle" fill="#cfeaff">SKID SIDEWAYS · SPREADS LOAD</text>
+   <text x="398" y="48" text-anchor="middle" fill="#cfeaff">COUNTER-BANK · SWING CAUGHT</text>
   </g>
   <circle cx="56" cy="91.2" r="6.5" fill="#fff" stroke="#08182c" stroke-width="2.5"/>
   <circle cx="466" cy="51.2" r="6.5" fill="#fff" stroke="#08182c" stroke-width="2.5"/>
   <circle cx="740" cy="44.8" r="7.5" fill="#fff" stroke="#08182c" stroke-width="2.5"/>
   <path d="M724 32.4 L724 44.8 M718 32.4 L730 32.4 M718 44.8 L730 44.8" stroke="#ffd23e" stroke-width="2.6" fill="none"/>
   
-  <text x="734" y="66.8" text-anchor="end" fill="#ffffff" font-size="14.5" font-weight="900">CRACKS STOP · 118 M</text>
+  <text x="734" y="66.8" text-anchor="end" fill="#ffffff" font-size="14.5" font-weight="900">SWING HELD · 9°</text>
   <circle cx="56" cy="108.8" r="6.5" fill="#ffd23e" stroke="#08182c" stroke-width="2.5"/>
-  <text x="69" y="101.8" fill="#ffd23e" font-size="15" font-weight="900">118</text>
+  <text x="69" y="101.8" fill="#ffd23e" font-size="15" font-weight="900">23°</text>
   <circle cx="466" cy="126.4" r="7.5" fill="#ffd23e" stroke="#08182c" stroke-width="2.5"/>
   <rect x="414" y="99" width="104" height="20" rx="5" fill="#0d7a68" stroke="#2ee6a8" stroke-width="1.8"/>
-  <text x="466" y="113" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">74 · GLASS ×8</text>
+  <text x="466" y="113" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">9° · HEAVY ×8</text>
   <circle cx="740" cy="156" r="6.5" fill="#ffd23e" stroke="#08182c" stroke-width="2.5"/>
   <g fill="#57e6c9" font-size="13" font-weight="900">
    <circle cx="64" cy="146" r="4" fill="#57e6c9"/>
-   <text x="74" y="150">ICE 14 CM · HELD ALL THE WAY</text>
+   <text x="74" y="150">COIL 186→248°C · LIMIT 260° · HELD</text>
   </g>
   <g fill="#7a5a28" font-size="13.5" font-weight="800">
-   <text x="56" y="174">0:00 TOUCHDOWN</text>
-   <text x="261" y="174" text-anchor="middle">0:04 FLOAT LONG</text>
-   <text x="466" y="174" text-anchor="middle">0:08 SKID</text>
-   <text x="740" y="174" text-anchor="end">0:12 STOPPED · 212 M</text>
+   <text x="56" y="174">0:00 LIFT-OFF · A</text>
+   <text x="261" y="174" text-anchor="middle">0:04 SINK −42 M</text>
+   <text x="466" y="174" text-anchor="middle">0:08 COUNTER-BANK</text>
+   <text x="740" y="174" text-anchor="end">0:12 SIDE B RAILS</text>
   </g>
  </svg>`;
  return `<div class="homebg"></div><div class="homebg2"></div><div class="homebg3"></div>
- <div class="hometop"><div class="ttl">GLASS<b>LAKE</b></div><div class="sub">LANDING REPORT · HOME FOR THE NIGHT</div>
-  <div class="totals"><b>A−</b> grade <b>5,750</b> score <b>31 m</b> margin</div></div>
+ <div class="hometop"><div class="ttl">MAGNET<b>LIFT</b></div><div class="sub">LIFT REPORT · HOME FOR THE NIGHT</div>
+  <div class="totals"><b>A−</b> grade <b>5,750</b> score <b>9°</b> swing held</div></div>
  <div class="cream homegrade">
   <div class="gletter">A−</div>
-  <h1>LIKE GLASS.<br><b>THE VILLAGE IS SAFE.</b></h1>
+  <h1>HEAVY LIFT <b>×8.</b></h1>
   <div class="stars">★★★</div>
-  <div class="gsub">Landing 814 · sunset on Velmara ice · mail home by dark, plane home in the hangar</div>
+  <div class="gsub">Lift 815 · A Yard 37 → B far rails · 18 t placed in one trip, car stays at B, plane home</div>
   <h3>SCORE BREAKDOWN</h3>
-  <div class="row"><span>Mail delivered</span><b class="pos">+800</b></div>
-  <div class="row"><span>Under-80 glass landing · ×8</span><b class="pos">6,400</b></div>
-  <div class="row"><span>Bent ski repair</span><b class="neg">−450</b></div>
-  <div class="row"><span>Thaw day lost</span><b class="neg">−200</b></div>
+  <div class="row"><span>Heavy car delivered · Side B</span><b class="pos">+800</b></div>
+  <div class="row"><span>Swing held 9° · heavy lift ×8</span><b class="pos">6,400</b></div>
+  <div class="row"><span>Coil rewind</span><b class="neg">−450</b></div>
+  <div class="row"><span>Storm day lost</span><b class="neg">−200</b></div>
   <div class="total"><span>FINAL SCORE</span><b>5,750</b></div>
   <h3>WHAT YOU DON'T FIX, YOU FLY AT DAWN</h3>
-  <div class="fit sel" id="c1"><div><div class="fk">1 · REPAIR</div><div class="ft">MEND THE SKI</div>
-   <div class="fb">Lose the thaw day · Thinlock at dawn, cracks −40%</div></div><div class="price">450</div></div>
-  <div class="fit" id="c2"><div><div class="fk">2 · RISK IT</div><div class="ft">FLY HER BENT</div>
-   <div class="fb">Keep the day · bent ski digs +44 m</div></div><div class="price">0</div></div>
+  <div class="fit sel" id="c1"><div><div class="fk">1 · REPAIR</div><div class="ft">REWIND THE COIL</div>
+   <div class="fb">Lose the storm day · 24 t at dawn, swing −40%</div></div><div class="price">450</div></div>
+  <div class="fit" id="c2"><div><div class="fk">2 · RISK IT</div><div class="ft">FLY HER CRACKED</div>
+   <div class="fb">Keep the day · cracked coil swings +6°</div></div><div class="price">0</div></div>
  </div>
  <div class="homewin">
-  <div class="wlab">VELMARA ICE HANGAR · <b>GL-27 HOME ON JACKS</b></div>
-  <div class="wjack">↑ ON <b>JACKS</b> · SKIS CLEAR OF THE FLOOR</div>
-  <div class="wjack">↑ ON <b>JACKS</b> · SKIS CLEAR OF THE FLOOR</div>
-  <div class="wjack">↑ ON <b>JACKS</b> · SKIS CLEAR OF THE FLOOR</div>
-  <div class="wmark">R SKI <b>BENT · OFF THE FLOOR</b></div>
+  <div class="wlab">YARD 37 HANGAR · <b>ML-9 HOME ON JACKS</b></div>
+  <div class="wjack">↑ ON <b>JACKS</b> · MAGNET CLEAR OF THE FLOOR</div>
+  <div class="wjack">↑ ON <b>JACKS</b> · MAGNET CLEAR OF THE FLOOR</div>
+  <div class="wjack">↑ ON <b>JACKS</b> · MAGNET CLEAR OF THE FLOOR</div>
+  <div class="wmark">COIL <b>CRACKED · SPARKING</b></div>
  </div>
  <div class="cream homerec">
-  <h3>FLIGHT RECORDER · LANDING 814 · 1,842 READINGS <span>NEXT · THINLOCK 9 CM AT DAWN</span></h3>
+  <h3>FLIGHT RECORDER · LIFT 815 · 1,842 READINGS <span>NEXT · 24 T A→B AT DAWN</span></h3>
   ${rec}
-  <div class="lesson"><div class="lt">Spread the weight earlier.</div>
-   <p>“She sings on the ice, boss. <b>Now fix that ski</b> — before Thinlock sings back.” — Old Piet, ice keeper, flag down</p></div>
+  <div class="lesson"><div class="lt">Five pressures, one crossing.</div>
+   <p>“She held eighteen tonnes, boss. <b>Storm beaten by 18 s — now rewind that coil</b> — before dawn asks for twenty-four.” — Mara Voss, yardmaster, flag down</p></div>
  </div>`;
 }
 
@@ -1416,7 +2060,7 @@ function buildRefit(){
 }
 function buildDelivered(){
  // v14: inside the Velmara ice hangar at dusk — corrugated back wall, arched
- // ribs, warm hanging lamps, dusk lake only as a door slice at left. GL-27 up
+ // ribs, warm hanging lamps, dusk lake only as a door slice at left. ML-9 up
  // on jack stands + timber cribbing, bent right ski red/kinked/off the floor,
  // Old Piet with flag + lantern standing by it. Report board = consequenceBoard.
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e1e30);
@@ -1508,7 +2152,7 @@ function buildDelivered(){
  // the aeroplane, jacked up clear of the floor
  const pl=plane();pl.scale.setScalar(2.0);pl.position.set(11,9.3,-12);pl.rotation.set(0,-.72,-.05);scene.add(pl);
  // v14 wing anatomy (delivered frame only): bold rib lines, spar, leading edge,
- // aileron hinge, thicker struts, GL-27 band on the near wing — no beige slab
+ // aileron hinge, thicker struts, ML-9 band on the near wing — no beige slab
  const navyM=M(0x24466c,.55),darkM=M(0x1a2836,.6);
  for(let s=-1;s<=1;s+=2){
   for(let i=1;i<=7;i++){const ax=.8*i,t=ax/6.1,chord=(1.4-.52*t)*2*.92;
@@ -1531,57 +2175,29 @@ function buildDelivered(){
  rx.fillStyle="#10283f";rx.beginPath();rx.roundRect(6,26,1012,204,42);rx.fill();
  rx.strokeStyle="#e8bd62";rx.lineWidth=10;rx.beginPath();rx.roundRect(16,36,992,184,34);rx.stroke();
  rx.font="900 168px Arial";rx.textAlign="center";rx.textBaseline="middle";
- rx.fillStyle="#ffffff";rx.fillText("GL-27",512,136);
+ rx.fillStyle="#ffffff";rx.fillText("ML-9",512,136);
  const wingReg=new THREE.Mesh(new THREE.PlaneGeometry(5.2,1.3),
   new THREE.MeshBasicMaterial({map:(()=>{const t=new THREE.CanvasTexture(rc);t.colorSpace=THREE.SRGBColorSpace;return t;})(),transparent:true}));
  wingReg.geometry.rotateZ(Math.PI);wingReg.rotation.set(-Math.PI/2,0,-.075);wingReg.position.set(3.2,1.88,-1.3);pl.add(wingReg);
  const fc2=document.createElement("canvas");fc2.width=1024;fc2.height=256;const fx=fc2.getContext("2d");
  fx.font="900 196px Arial";fx.textAlign="center";fx.textBaseline="middle";
- fx.lineWidth=22;fx.strokeStyle="#fff6e6";fx.strokeText("GL-27",512,134);
- fx.fillStyle="#10283f";fx.fillText("GL-27",512,134);
+ fx.lineWidth=22;fx.strokeStyle="#fff6e6";fx.strokeText("ML-9",512,134);
+ fx.fillStyle="#10283f";fx.fillText("ML-9",512,134);
  const fusTex=new THREE.CanvasTexture(fc2);fusTex.colorSpace=THREE.SRGBColorSpace;fusTex.anisotropy=4;
- const fusReg=new THREE.Mesh(new THREE.PlaneGeometry(3.3,.83),
+ const fusReg=new THREE.Mesh(new THREE.PlaneGeometry(3.95,1.0),
   new THREE.MeshBasicMaterial({map:fusTex,transparent:true}));
- fusReg.position.set(1.04,.02,.85);fusReg.rotation.y=Math.PI/2;pl.add(fusReg);
+ fusReg.position.set(1.04,.02,1.15);fusReg.rotation.y=Math.PI/2;pl.add(fusReg);
  const tc=document.createElement("canvas");tc.width=512;tc.height=384;const tx=tc.getContext("2d");
  tx.font="900 190px Arial";tx.textAlign="center";tx.textBaseline="middle";
- tx.fillStyle="#ffffff";tx.fillText("27",256,150);
- tx.font="900 92px Arial";tx.fillStyle="#ffd23e";tx.fillText("GL",256,292);
+ tx.fillStyle="#ffffff";tx.fillText("9",256,150);
+ tx.font="900 92px Arial";tx.fillStyle="#ffd23e";tx.fillText("ML",256,292);
  const tailTex=new THREE.CanvasTexture(tc);tailTex.colorSpace=THREE.SRGBColorSpace;
  for(const sd of[-1,1]){const tailReg=new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.02),
    new THREE.MeshBasicMaterial({map:tailTex,transparent:true}));
   tailReg.position.set(sd*.12,1.02,4.35);tailReg.rotation.y=sd*Math.PI/2;pl.add(tailReg);}
  // engine off in the hangar: hide the spinning-prop disc
- pl.traverse(o=>{if(o.isMesh&&o.geometry.type==="CircleGeometry")o.visible=false;});
- // v14 skis (delivered only): saturated red boards; right one kinked, splayed,
- // crack band + white splinters at the break, leaning off the floor
- const skiRed=new THREE.MeshStandardMaterial({color:0xd81f33,emissive:0x660510,
-  emissiveIntensity:1.05,roughness:.5,flatShading:true});
- const leftSki=new THREE.Group();
- const lb=new THREE.Mesh(new THREE.BoxGeometry(.74,.22,5.9),skiRed);lb.castShadow=true;leftSki.add(lb);
- const ln=new THREE.Mesh(new THREE.BoxGeometry(.74,.22,1.3),skiRed);
- ln.position.set(0,.36,-3.45);ln.rotation.x=.62;leftSki.add(ln);
- const lstripe=new THREE.Mesh(new THREE.BoxGeometry(.76,.07,5.9),navyM);lstripe.position.y=.13;leftSki.add(lstripe);
- leftSki.position.set(-1.55,-1.98,-.5);pl.add(leftSki);
- const bentSki=new THREE.Group();
- const rb2=new THREE.Mesh(new THREE.BoxGeometry(.96,.28,3.6),skiRed);
- rb2.position.z=1.2;rb2.castShadow=true;bentSki.add(rb2);
- const rStripe=new THREE.Mesh(new THREE.BoxGeometry(.84,.08,3.6),navyM);
- rStripe.position.set(0,.15,1.2);bentSki.add(rStripe);
- const front=new THREE.Group();front.position.set(0,0,-.55);
- const fb=new THREE.Mesh(new THREE.BoxGeometry(.96,.28,2.7),skiRed);
- fb.position.z=-1.35;fb.castShadow=true;front.add(fb);
- const fn=new THREE.Mesh(new THREE.BoxGeometry(.82,.26,1.2),skiRed);
- fn.position.set(0,.34,-3.1);fn.rotation.x=.8;front.add(fn);
- front.rotation.x=.55;front.rotation.y=-.42;bentSki.add(front);
- const crackBand=new THREE.Mesh(new THREE.BoxGeometry(.9,.34,.42),M(0x2a0a0e,.7));
- crackBand.position.set(0,.05,-.55);crackBand.rotation.y=-.2;bentSki.add(crackBand);
- const hazard=new THREE.Mesh(new THREE.BoxGeometry(.86,.3,.34),E(0xffd23e,.55));
- hazard.position.set(0,.02,-.05);bentSki.add(hazard);
- for(let i=0;i<11;i++){const sp=new THREE.Mesh(new THREE.TetrahedronGeometry(.17+((i*7)%5)*.06),E(0xffffff,.85));
-  sp.position.set(((i*37)%10-5)*.11,.22+((i*23)%6)*.09,-.55+((i*31)%8-4)*.13);
-  sp.rotation.set(i*1.3,i*2.1,i*.7);bentSki.add(sp);}
- bentSki.position.set(1.55,-1.96,-.5);bentSki.rotation.z=.17;bentSki.rotation.y=-.1;pl.add(bentSki);
+ pl.traverse(o=>{if(o.isMesh&&o.geometry.type==="CircleGeometry")o.visible=false;
+  if(o.name==="baseReg"||o.name==="baseTail")o.visible=false;});
  // jack stands + hydraulic jack + timber cribbing, tall enough to read
  const jackStand=(x,z,h)=>{
   box(3.6,.55,3.2,0x8a5c33,x,.28,z);box(3.1,.5,2.7,0xb07a45,x,.8,z);
@@ -1603,7 +2219,15 @@ function buildDelivered(){
  const crib=(x,z,n,ry=0)=>{for(let i=0;i<n;i++)
   box(3.6-(i%2)*.5,.62,2.5,i%2?0xb07a45:0x8a5c33,x,.32+i*.63,z,ry+(i%2)*.14);};
  crib(9.2,-10.6,7,.5);crib(13.6,-14.6,7,.5);crib(20.5,-16.5,5,.2);
- // Old Piet the ice keeper, physically present by the bent ski: red coat,
+ // the NEXT 24 t car waiting in the A hangar (the 18 t car stayed at Side B)
+ const parked=railcar("24 t");parked.scale.setScalar(1.35);
+ parked.position.set(27,3.4,-24);parked.rotation.y=.42;scene.add(parked);
+ const spareShoe=new THREE.Mesh(new THREE.TorusGeometry(2.1,.72,12,26,Math.PI),
+  new THREE.MeshStandardMaterial({color:0xd7263d,roughness:.42,metalness:.2,flatShading:true}));
+ spareShoe.position.set(-4,4.6,-24);spareShoe.castShadow=true;scene.add(spareShoe);
+ for(const sx of[-2.1,2.1])box(1.7,.7,1.5,0xe8eef4,-4+sx,2.35,-24);
+ box(7,2,3.4,0x8a5c33,-4,1,-24);
+ // Mara Voss the yardmaster, physically present by the cracked coil: red coat,
  // big yellow flag, warm lantern lighting the break
  const piet=keeper(16.9,-8.6,.55,2.35);scene.add(piet);
  const bigFlag=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),
@@ -1672,11 +2296,14 @@ function tick(now){
 }
 requestAnimationFrame(tick);
 addEventListener("keydown",e=>{
- if(e.key==="Enter"||e.key==="ArrowRight")show(order[(order.indexOf(frame)+1)%4]);
+ if(e.key==="Enter")show(order[(order.indexOf(frame)+1)%4]);
+ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&cur&&cur.pl)
+  cur.pl.rotation.z+=(e.key==="ArrowLeft"?.045:-.045); // counter-bank the swing
  if(e.key==="1"||e.key==="2"){
-  const c=document.getElementById("c"+e.key);
-  if(c){document.querySelectorAll(".card,.report .fit").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");}
-  if(frame==="cover"&&e.key==="2")setTimeout(()=>show("skid"),450);
+  document.querySelectorAll(".opt,.fit").forEach(x=>x.classList.remove("sel"));
+  const c=document.getElementById("c"+e.key);if(c)c.classList.add("sel");
+  if(frame==="cover"&&e.key==="1")setTimeout(()=>show("skid"),450);
+  if(frame==="skid"&&e.key==="1")setTimeout(()=>show("refit"),450);
  }
 });
 </script></body></html>
